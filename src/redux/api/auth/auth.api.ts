@@ -16,14 +16,11 @@ export const authApi = baseApi.injectEndpoints({
   endpoints: (b) => ({
     register: b.mutation<ApiEnvelope<User>, RegisterDto>({
       query: (body) => ({ url: '/auth/register', method: 'POST', body }),
-      async onQueryStarted(_, { queryFulfilled, dispatch }) {
+      async onQueryStarted(_, { queryFulfilled }) {
         try {
-          const { data } = await queryFulfilled
-          // Optional: auto-login after register only if backend returns tokens (yours returns only user)
-          // We just keep user in state if you want:
-          if (data.user) {
-            dispatch(setCredentials({ accessToken: '', refreshToken: '', user: data.user }))
-          }
+          await queryFulfilled
+          // Backend returns only user data, no tokens
+          // User must sign in after registration
         } catch {}
       },
     }),
@@ -34,6 +31,7 @@ export const authApi = baseApi.injectEndpoints({
         try {
           const { data } = await queryFulfilled
           const payload = data.data
+          
           if (payload) {
             dispatch(setCredentials({
               accessToken: payload.accessToken,
@@ -41,7 +39,9 @@ export const authApi = baseApi.injectEndpoints({
               user: payload.user,
             }))
           }
-        } catch {}
+        } catch (error) {
+          console.error('[AuthAPI] Login error:', error)
+        }
       },
       invalidatesTags: ['Auth', 'User'],
     }),

@@ -45,10 +45,18 @@ export default function RegisterPage() {
 
   return (
     <RequireAnon>
-      <AuthLayout title="Create account">
-        <form onSubmit={handleSubmit} className="space-y-4">
+      <AuthLayout 
+        title="Join LabVerse" 
+        subtitle={<>Already have an account? <a href="/auth/login" className="text-blue-600 hover:text-blue-700 font-medium transition-colors">Sign in here</a></>}
+      >
+        <div className="mb-6">
+          <h2 className="text-2xl font-bold text-gray-900 mb-2">Create Account</h2>
+          <p className="text-gray-600">Fill in your details to get started</p>
+        </div>
+        <form onSubmit={handleSubmit} className="space-y-5">
           <TextField
             label="Username"
+            placeholder="Enter your username"
             value={form.values.username}
             onChange={(e) =>
               form.setValues((v) => ({ ...v, username: e.target.value }))
@@ -57,6 +65,7 @@ export default function RegisterPage() {
           <TextField
             label="Email"
             type="email"
+            placeholder="Enter your email"
             value={form.values.email}
             onChange={(e) =>
               form.setValues((v) => ({ ...v, email: e.target.value }))
@@ -64,6 +73,7 @@ export default function RegisterPage() {
           />
           <PasswordField
             label="Password"
+            placeholder="Min. 8 characters"
             value={form.values.password}
             onChange={(e) =>
               form.setValues((v) => ({ ...v, password: e.target.value }))
@@ -72,14 +82,8 @@ export default function RegisterPage() {
           <FormError message={form.error} />
           <FormSuccess message={form.success} />
           <SubmitButton type="submit" loading={form.loading}>
-            Sign up
+            Create Account
           </SubmitButton>
-          <p className="mt-2 text-center text-sm">
-            Already have an account?{" "}
-            <a className="text-blue-600 hover:underline" href="/auth/login">
-              Sign in
-            </a>
-          </p>
         </form>
       </AuthLayout>
     </RequireAnon>

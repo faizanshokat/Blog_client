@@ -12,7 +12,7 @@ export type FormState<T> = {
   setLoading: (v: boolean) => void
 }
 
-export function useFormState<T extends Record<string, any>>(initial: T): FormState<T> {
+export function useFormState<T extends Record<string, unknown>>(initial: T): FormState<T> {
   const [values, setValues] = useState<T>(initial)
   const [error, setError] = useState<string>()
   const [success, setSuccess] = useState<string>()

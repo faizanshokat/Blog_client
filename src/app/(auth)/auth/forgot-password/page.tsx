@@ -19,7 +19,6 @@ export default function ForgotPasswordPage() {
     form.setLoading(true);
     try {
       const res = await forgotPassword(form.values).unwrap();
-      // Your backend returns { token } optionally (for dev)
       form.setSuccess(
         res?.message || "If your email exists, a reset link has been sent."
       );
@@ -35,11 +34,19 @@ export default function ForgotPasswordPage() {
 
   return (
     <RequireAnon>
-      <AuthLayout title="Forgot password">
-        <form onSubmit={onSubmit} className="space-y-4">
+      <AuthLayout 
+        title="Reset Password" 
+        subtitle={<>Remember your password? <a href="/auth/login" className="text-blue-600 hover:text-blue-700 font-medium transition-colors">Sign in here</a></>}
+      >
+        <div className="mb-6">
+          <h2 className="text-2xl font-bold text-gray-900 mb-2">Forgot Password</h2>
+          <p className="text-gray-600">Enter your email to receive a reset link</p>
+        </div>
+        <form onSubmit={onSubmit} className="space-y-5">
           <TextField
             label="Email"
             type="email"
+            placeholder="Enter your email"
             value={form.values.email}
             onChange={(e) =>
               form.setValues((v) => ({ ...v, email: e.target.value }))
@@ -48,7 +55,7 @@ export default function ForgotPasswordPage() {
           <FormError message={form.error} />
           <FormSuccess message={form.success} />
           <SubmitButton type="submit" loading={form.loading}>
-            Send reset link
+            Send Reset Link
           </SubmitButton>
         </form>
       </AuthLayout>

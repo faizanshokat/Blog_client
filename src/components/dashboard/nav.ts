@@ -11,9 +11,9 @@ export type NavItem = {
 
 export const NAV_ITEMS: NavItem[] = [
   { href: '/dashboard',          label: 'Overview',     icon: Home },
-  { href: '/dashboard/posts',    label: 'My Posts',     icon: FileText },
-  { href: '/dashboard/bookmarks',label: 'Bookmarks',    icon: Bookmark },
-  { href: '/dashboard/drafts',   label: 'Drafts',       icon: Edit3 },
-  { href: '/dashboard/notifications', label: 'Notifications', icon: Bell },
-  { href: '/dashboard/settings', label: 'Settings',     icon: Settings },
+  { href: '/manage-posts',       label: 'My Posts',     icon: FileText },
+  { href: '/bookmarks',          label: 'Bookmarks',    icon: Bookmark },
+  { href: '/drafts',             label: 'Drafts',       icon: Edit3 },
+  { href: '/notifications',      label: 'Notifications', icon: Bell },
+  { href: '/settings',           label: 'Settings',     icon: Settings },
 ]

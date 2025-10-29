@@ -15,7 +15,7 @@ export default function Sidebar({ open, onClose }: Props) {
 
   const base = "px-3 py-2 rounded-lg flex items-center gap-3 text-sm font-medium transition-all duration-200"
   const active = "bg-gradient-to-r from-blue-600 to-purple-600 text-white shadow-md"
-  const idle = "text-gray-700 hover:bg-gray-100"
+  const idle = "text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800"
 
   return (
     <>
@@ -26,19 +26,19 @@ export default function Sidebar({ open, onClose }: Props) {
         className={`fixed inset-0 z-30 bg-black/50 lg:hidden transition-opacity ${open ? 'block' : 'hidden'}`}
       />
       <aside
-        className={`fixed z-40 top-0 left-0 h-full w-72 
-                    bg-white 
-                    border-r border-gray-200 
+        className={`fixed z-40 top-0 left-0 h-full w-72 sm:w-80
+                    bg-white dark:bg-gray-900
+                    border-r border-gray-200 dark:border-gray-800
                     shadow-xl
                     transform transition-transform lg:translate-x-0
                     ${open ? 'translate-x-0' : '-translate-x-full'}`}
       >
-        <div className="flex h-16 items-center justify-between px-4 border-b border-gray-200">
+        <div className="flex h-16 items-center justify-between px-4 border-b border-gray-200 dark:border-gray-800">
           <div className="font-bold text-lg bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
             Blog Dashboard
           </div>
           <button 
-            className="lg:hidden text-gray-500 hover:text-gray-700 transition-colors" 
+            className="lg:hidden text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300 transition-colors p-2" 
             onClick={onClose}
             aria-label="Close sidebar"
           >
@@ -46,10 +46,10 @@ export default function Sidebar({ open, onClose }: Props) {
           </button>
         </div>
 
-        <div className="p-4 h-[calc(100%-4rem)] overflow-y-auto">
-          <div className="mb-6 rounded-xl bg-gradient-to-br from-blue-50 to-purple-50 p-4 border border-blue-100">
-            <p className="text-xs text-gray-600 mb-1">Signed in as</p>
-            <p className="truncate font-semibold text-gray-900">
+        <div className="p-3 sm:p-4 h-[calc(100%-4rem)] overflow-y-auto">
+          <div className="mb-4 sm:mb-6 rounded-xl bg-gradient-to-br from-blue-50 to-purple-50 dark:from-blue-900/20 dark:to-purple-900/20 p-3 sm:p-4 border border-blue-100 dark:border-blue-800">
+            <p className="text-xs text-gray-600 dark:text-gray-400 mb-1">Signed in as</p>
+            <p className="truncate font-semibold text-gray-900 dark:text-white text-sm sm:text-base">
               {user?.username ?? user?.email}
             </p>
           </div>
@@ -74,7 +74,7 @@ export default function Sidebar({ open, onClose }: Props) {
 
           <button
             onClick={() => logout()}
-            className="mt-6 w-full rounded-lg border border-gray-300 px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100 transition-colors"
+            className="mt-4 sm:mt-6 w-full rounded-lg border border-gray-300 dark:border-gray-700 px-3 py-2 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
           >
             Log out
           </button>

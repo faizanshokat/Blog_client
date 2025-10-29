@@ -128,6 +128,9 @@ export default function QuestionDetailPage() {
   
   const formatDate = (dateString: string | Date) => {
     const date = new Date(dateString);
+    if (isNaN(date.getTime())) {
+      return 'Invalid date';
+    }
     return new Intl.DateTimeFormat('en-US', {
       year: 'numeric',
       month: 'long',
@@ -186,7 +189,7 @@ export default function QuestionDetailPage() {
   }
   
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-gradient-to-br from-gray-50 via-blue-50 to-purple-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Breadcrumb */}
         <div className="flex items-center gap-2 text-sm text-gray-600 mb-6">
@@ -198,7 +201,7 @@ export default function QuestionDetailPage() {
         </div>
         
         {/* Question Card */}
-        <Card className="mb-6">
+        <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl border border-gray-200 dark:border-gray-700 p-8 mb-6">
           <div className="flex items-start gap-4">
             {/* Vote Section */}
             <div className="flex flex-col items-center gap-3 min-w-[60px]">
@@ -281,7 +284,7 @@ export default function QuestionDetailPage() {
               </div>
             </div>
           </div>
-        </Card>
+        </div>
         
         {/* Answers Section */}
         <div className="mb-6">
@@ -401,31 +404,54 @@ export default function QuestionDetailPage() {
         
         {/* Submit Answer Form */}
         {question.status === QuestionStatus.OPEN && (
-          <Card>
-            <h3 className="text-xl font-bold text-gray-900 mb-4">Your Answer</h3>
+          <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl border border-gray-200 dark:border-gray-700 p-8">
+            <div className="flex items-center gap-3 mb-6">
+              <svg className="w-6 h-6 text-blue-600 dark:text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+              </svg>
+              <h3 className="text-2xl font-bold text-gray-900 dark:text-white">Your Answer</h3>
+            </div>
             <form onSubmit={handleSubmitAnswer}>
               <textarea
                 value={answerContent}
                 onChange={(e) => setAnswerContent(e.target.value)}
                 placeholder="Write your answer here... You can use HTML formatting."
-                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-none"
+                className="w-full px-4 py-3.5 border-2 border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-white rounded-xl focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400 focus:border-blue-500 dark:focus:border-blue-400 resize-none transition-all shadow-sm text-base"
                 rows={8}
                 required
               />
-              <div className="flex items-center justify-between mt-4">
-                <p className="text-sm text-gray-500">
+              <div className="flex items-center justify-between mt-6">
+                <p className="text-sm text-gray-500 dark:text-gray-400 flex items-center gap-1.5">
+                  <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                    <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clipRule="evenodd" />
+                  </svg>
                   Please provide a clear and detailed answer
                 </p>
-                <Button
+                <button
                   type="submit"
-                  variant="primary"
                   disabled={isSubmitting || !answerContent.trim()}
+                  className="px-6 py-3 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-semibold rounded-xl transition-all shadow-lg hover:shadow-xl disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
                 >
-                  {isSubmitting ? 'Submitting...' : 'Submit Answer'}
-                </Button>
+                  {isSubmitting ? (
+                    <>
+                      <svg className="animate-spin h-5 w-5" fill="none" viewBox="0 0 24 24">
+                        <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+                        <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                      </svg>
+                      Submitting...
+                    </>
+                  ) : (
+                    <>
+                      <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                      </svg>
+                      Submit Answer
+                    </>
+                  )}
+                </button>
               </div>
             </form>
-          </Card>
+          </div>
         )}
         
         {question.status !== QuestionStatus.OPEN && (

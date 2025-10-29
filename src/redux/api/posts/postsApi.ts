@@ -75,7 +75,12 @@ export const postsApi = baseApi.injectEndpoints({
 
     getPostById: builder.query<Post, string>({
       query: (id) => ({ url: `/posts/${id}`, method: 'GET' }),
-      transformResponse: (res: ApiEnvelope<Post>) => res.data ?? ({} as Post),
+      transformResponse: (res: ApiEnvelope<Post> | Post) => {
+        if (res && 'data' in res) {
+          return res.data ?? ({} as Post);
+        }
+        return res as Post;
+      },
       providesTags: (_result, _error, id) => [{ type: 'Post', id }],
     }),
 

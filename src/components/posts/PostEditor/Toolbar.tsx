@@ -20,10 +20,10 @@ export function Toolbar({ editor }: ToolbarProps) {
   };
 
   return (
-    <div className="flex flex-wrap gap-1 p-2 border-b border-gray-300 bg-gray-50">
+    <div className="flex flex-wrap gap-2 p-3 border-b-2 border-gray-200 dark:border-gray-700 bg-gradient-to-r from-gray-50 to-blue-50 dark:from-gray-900 dark:to-blue-900/20">
       <button
         onClick={() => editor.chain().focus().toggleBold().run()}
-        className={`p-2 rounded hover:bg-gray-200 ${editor.isActive('bold') ? 'bg-gray-300' : ''}`}
+        className={`p-2.5 rounded-lg transition-all hover:bg-blue-100 dark:hover:bg-blue-900/50 ${editor.isActive('bold') ? 'bg-blue-500 text-white shadow-md' : 'bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300'}`}
         title="Bold"
         type="button"
       >
@@ -35,7 +35,7 @@ export function Toolbar({ editor }: ToolbarProps) {
 
       <button
         onClick={() => editor.chain().focus().toggleItalic().run()}
-        className={`p-2 rounded hover:bg-gray-200 ${editor.isActive('italic') ? 'bg-gray-300' : ''}`}
+        className={`p-2.5 rounded-lg transition-all hover:bg-purple-100 dark:hover:bg-purple-900/50 ${editor.isActive('italic') ? 'bg-purple-500 text-white shadow-md' : 'bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300'}`}
         title="Italic"
         type="button"
       >
@@ -46,7 +46,7 @@ export function Toolbar({ editor }: ToolbarProps) {
 
       <button
         onClick={() => editor.chain().focus().toggleStrike().run()}
-        className={`p-2 rounded hover:bg-gray-200 ${editor.isActive('strike') ? 'bg-gray-300' : ''}`}
+        className={`p-2.5 rounded-lg transition-all hover:bg-red-100 dark:hover:bg-red-900/50 ${editor.isActive('strike') ? 'bg-red-500 text-white shadow-md' : 'bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300'}`}
         title="Strikethrough"
         type="button"
       >
@@ -55,11 +55,11 @@ export function Toolbar({ editor }: ToolbarProps) {
         </svg>
       </button>
 
-      <div className="w-px h-8 bg-gray-300 mx-1" />
+      <div className="w-px h-8 bg-gray-300 dark:bg-gray-600 mx-1" />
 
       <button
         onClick={() => editor.chain().focus().toggleHeading({ level: 1 }).run()}
-        className={`px-3 py-2 rounded hover:bg-gray-200 font-bold ${editor.isActive('heading', { level: 1 }) ? 'bg-gray-300' : ''}`}
+        className={`px-3 py-2 rounded-lg font-bold transition-all hover:bg-green-100 dark:hover:bg-green-900/50 ${editor.isActive('heading', { level: 1 }) ? 'bg-green-500 text-white shadow-md' : 'bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300'}`}
         title="Heading 1"
         type="button"
       >
@@ -68,7 +68,7 @@ export function Toolbar({ editor }: ToolbarProps) {
 
       <button
         onClick={() => editor.chain().focus().toggleHeading({ level: 2 }).run()}
-        className={`px-3 py-2 rounded hover:bg-gray-200 font-bold ${editor.isActive('heading', { level: 2 }) ? 'bg-gray-300' : ''}`}
+        className={`px-3 py-2 rounded-lg font-bold transition-all hover:bg-green-100 dark:hover:bg-green-900/50 ${editor.isActive('heading', { level: 2 }) ? 'bg-green-500 text-white shadow-md' : 'bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300'}`}
         title="Heading 2"
         type="button"
       >
@@ -77,18 +77,18 @@ export function Toolbar({ editor }: ToolbarProps) {
 
       <button
         onClick={() => editor.chain().focus().toggleHeading({ level: 3 }).run()}
-        className={`px-3 py-2 rounded hover:bg-gray-200 font-bold ${editor.isActive('heading', { level: 3 }) ? 'bg-gray-300' : ''}`}
+        className={`px-3 py-2 rounded-lg font-bold transition-all hover:bg-green-100 dark:hover:bg-green-900/50 ${editor.isActive('heading', { level: 3 }) ? 'bg-green-500 text-white shadow-md' : 'bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300'}`}
         title="Heading 3"
         type="button"
       >
         H3
       </button>
 
-      <div className="w-px h-8 bg-gray-300 mx-1" />
+      <div className="w-px h-8 bg-gray-300 dark:bg-gray-600 mx-1" />
 
       <button
         onClick={() => editor.chain().focus().toggleBulletList().run()}
-        className={`p-2 rounded hover:bg-gray-200 ${editor.isActive('bulletList') ? 'bg-gray-300' : ''}`}
+        className={`p-2.5 rounded-lg transition-all hover:bg-orange-100 dark:hover:bg-orange-900/50 ${editor.isActive('bulletList') ? 'bg-orange-500 text-white shadow-md' : 'bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300'}`}
         title="Bullet List"
         type="button"
       >
@@ -99,7 +99,7 @@ export function Toolbar({ editor }: ToolbarProps) {
 
       <button
         onClick={() => editor.chain().focus().toggleOrderedList().run()}
-        className={`p-2 rounded hover:bg-gray-200 ${editor.isActive('orderedList') ? 'bg-gray-300' : ''}`}
+        className={`p-2.5 rounded-lg transition-all hover:bg-orange-100 dark:hover:bg-orange-900/50 ${editor.isActive('orderedList') ? 'bg-orange-500 text-white shadow-md' : 'bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300'}`}
         title="Numbered List"
         type="button"
       >
@@ -110,7 +110,7 @@ export function Toolbar({ editor }: ToolbarProps) {
 
       <button
         onClick={() => editor.chain().focus().toggleCodeBlock().run()}
-        className={`p-2 rounded hover:bg-gray-200 ${editor.isActive('codeBlock') ? 'bg-gray-300' : ''}`}
+        className={`p-2.5 rounded-lg transition-all hover:bg-gray-200 dark:hover:bg-gray-700 ${editor.isActive('codeBlock') ? 'bg-gray-600 text-white shadow-md' : 'bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300'}`}
         title="Code Block"
         type="button"
       >
@@ -119,11 +119,11 @@ export function Toolbar({ editor }: ToolbarProps) {
         </svg>
       </button>
 
-      <div className="w-px h-8 bg-gray-300 mx-1" />
+      <div className="w-px h-8 bg-gray-300 dark:bg-gray-600 mx-1" />
 
       <button
         onClick={addLink}
-        className={`p-2 rounded hover:bg-gray-200 ${editor.isActive('link') ? 'bg-gray-300' : ''}`}
+        className={`p-2.5 rounded-lg transition-all hover:bg-cyan-100 dark:hover:bg-cyan-900/50 ${editor.isActive('link') ? 'bg-cyan-500 text-white shadow-md' : 'bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300'}`}
         title="Add Link"
         type="button"
       >
@@ -134,7 +134,7 @@ export function Toolbar({ editor }: ToolbarProps) {
 
       <button
         onClick={addImage}
-        className="p-2 rounded hover:bg-gray-200"
+        className="p-2.5 rounded-lg transition-all bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-indigo-100 dark:hover:bg-indigo-900/50"
         title="Add Image"
         type="button"
       >
@@ -143,11 +143,11 @@ export function Toolbar({ editor }: ToolbarProps) {
         </svg>
       </button>
 
-      <div className="w-px h-8 bg-gray-300 mx-1" />
+      <div className="w-px h-8 bg-gray-300 dark:bg-gray-600 mx-1" />
 
       <button
         onClick={() => editor.chain().focus().toggleBlockquote().run()}
-        className={`p-2 rounded hover:bg-gray-200 ${editor.isActive('blockquote') ? 'bg-gray-300' : ''}`}
+        className={`p-2.5 rounded-lg transition-all hover:bg-pink-100 dark:hover:bg-pink-900/50 ${editor.isActive('blockquote') ? 'bg-pink-500 text-white shadow-md' : 'bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300'}`}
         title="Quote"
         type="button"
       >
@@ -158,7 +158,7 @@ export function Toolbar({ editor }: ToolbarProps) {
 
       <button
         onClick={() => editor.chain().focus().setHorizontalRule().run()}
-        className="p-2 rounded hover:bg-gray-200"
+        className="p-2.5 rounded-lg transition-all bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-yellow-100 dark:hover:bg-yellow-900/50"
         title="Horizontal Rule"
         type="button"
       >
@@ -167,12 +167,12 @@ export function Toolbar({ editor }: ToolbarProps) {
         </svg>
       </button>
 
-      <div className="w-px h-8 bg-gray-300 mx-1" />
+      <div className="w-px h-8 bg-gray-300 dark:bg-gray-600 mx-1" />
 
       <button
         onClick={() => editor.chain().focus().undo().run()}
         disabled={!editor.can().undo()}
-        className="p-2 rounded hover:bg-gray-200 disabled:opacity-50 disabled:cursor-not-allowed"
+        className="p-2.5 rounded-lg transition-all bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-teal-100 dark:hover:bg-teal-900/50 disabled:opacity-50 disabled:cursor-not-allowed"
         title="Undo"
         type="button"
       >
@@ -184,7 +184,7 @@ export function Toolbar({ editor }: ToolbarProps) {
       <button
         onClick={() => editor.chain().focus().redo().run()}
         disabled={!editor.can().redo()}
-        className="p-2 rounded hover:bg-gray-200 disabled:opacity-50 disabled:cursor-not-allowed"
+        className="p-2.5 rounded-lg transition-all bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-teal-100 dark:hover:bg-teal-900/50 disabled:opacity-50 disabled:cursor-not-allowed"
         title="Redo"
         type="button"
       >

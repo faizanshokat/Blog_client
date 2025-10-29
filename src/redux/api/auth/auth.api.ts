@@ -1,4 +1,4 @@
-import { baseApi } from '../baseApi'
+import { baseApi } from "../baseApi";
 import type {
   ApiEnvelope,
   ForgotPasswordDto,
@@ -9,16 +9,16 @@ import type {
   RegisterDto,
   ResetPasswordDto,
   User,
-} from '../../types/auth/auth'
-import { setCredentials, logout } from './../../slices/auth/auth.slice'
+} from "../../types/auth/auth";
+import { setCredentials, logout } from "./../../slices/auth/auth.slice";
 
 export const authApi = baseApi.injectEndpoints({
   endpoints: (b) => ({
     register: b.mutation<ApiEnvelope<User>, RegisterDto>({
-      query: (body) => ({ url: '/auth/register', method: 'POST', body }),
+      query: (body) => ({ url: "/auth/register", method: "POST", body }),
       async onQueryStarted(_, { queryFulfilled }) {
         try {
-          await queryFulfilled
+          await queryFulfilled;
           // Backend returns only user data, no tokens
           // User must sign in after registration
         } catch {}
@@ -26,56 +26,64 @@ export const authApi = baseApi.injectEndpoints({
     }),
 
     login: b.mutation<ApiEnvelope<LoginData>, LoginDto>({
-      query: (body) => ({ url: '/auth/login', method: 'POST', body }),
+      query: (body) => ({ url: "/auth/login", method: "POST", body }),
       async onQueryStarted(_, { queryFulfilled, dispatch }) {
         try {
-          const { data } = await queryFulfilled
-          const payload = data.data
-          
+          const { data } = await queryFulfilled;
+          const payload = data.data;
+
           if (payload) {
-            dispatch(setCredentials({
-              accessToken: payload.accessToken,
-              refreshToken: payload.refreshToken,
-              user: payload.user,
-            }))
+            dispatch(
+              setCredentials({
+                accessToken: payload.accessToken,
+                refreshToken: payload.refreshToken,
+                user: payload.user,
+              })
+            );
           }
         } catch (error) {
-          console.error('[AuthAPI] Login error:', error)
+          console.error("[AuthAPI] Login error:", error);
         }
       },
-      invalidatesTags: ['Auth', 'User'],
+      invalidatesTags: ["Auth", "User"],
     }),
 
     refresh: b.mutation<ApiEnvelope<RefreshData>, RefreshTokenDto>({
-      query: (body) => ({ url: '/auth/refresh', method: 'POST', body }),
+      query: (body) => ({ url: "/auth/refresh", method: "POST", body }),
       async onQueryStarted(_, { queryFulfilled, dispatch }) {
         try {
-          const { data } = await queryFulfilled
-          const access = data.data?.accessToken ?? null
-          if (access) dispatch(setCredentials({ accessToken: access }))
-          else dispatch(logout())
-        } catch { dispatch(logout()) }
+          const { data } = await queryFulfilled;
+          const access = data.data?.accessToken ?? null;
+          if (access) dispatch(setCredentials({ accessToken: access }));
+          else dispatch(logout());
+        } catch {
+          dispatch(logout());
+        }
       },
     }),
 
     logout: b.mutation<ApiEnvelope<{ ok: true }>, void>({
-      query: () => ({ url: '/auth/logout', method: 'POST', body: {} }),
+      query: () => ({ url: "/auth/logout", method: "POST", body: {} }),
       async onQueryStarted(_, { queryFulfilled, dispatch }) {
-        try { await queryFulfilled } finally { dispatch(logout()) }
+        try {
+          await queryFulfilled;
+        } finally {
+          dispatch(logout());
+        }
       },
-      invalidatesTags: ['Auth', 'User'],
+      invalidatesTags: ["Auth", "User"],
     }),
 
     forgotPassword: b.mutation<ApiEnvelope<unknown>, ForgotPasswordDto>({
-      query: (body) => ({ url: '/auth/forgot-password', method: 'POST', body }),
+      query: (body) => ({ url: "/auth/forgot-password", method: "POST", body }),
     }),
 
     resetPassword: b.mutation<ApiEnvelope<unknown>, ResetPasswordDto>({
-      query: (body) => ({ url: '/auth/reset-password', method: 'POST', body }),
+      query: (body) => ({ url: "/auth/reset-password", method: "POST", body }),
     }),
   }),
-  overrideExisting: false,
-})
+  overrideExisting: true,
+});
 
 export const {
   useRegisterMutation,
@@ -84,4 +92,4 @@ export const {
   useLogoutMutation,
   useForgotPasswordMutation,
   useResetPasswordMutation,
-} = authApi
+} = authApi;

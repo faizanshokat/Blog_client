@@ -32,7 +32,7 @@ export function Card({
     <div 
       className={`
         ${baseStyles}
-        rounded-lg shadow-sm 
+        rounded shadow-sm 
         ${paddingStyles[padding]} 
         ${hoverStyles} 
         ${className}

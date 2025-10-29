@@ -50,13 +50,13 @@ export function LoginContent() {
   return (
     <AuthLayout 
       title="Welcome back" 
-      subtitle={<>Don&apos;t have an account? <a href="/auth/register" className="text-blue-600 hover:text-blue-700 font-medium transition-colors">Create one here</a></>}
+      subtitle={<>Don&apos;t have an account? <a href="/auth/register" className="text-blue-600 hover:text-blue-700 transition-colors">Create one here</a></>}
     >
       <div className="mb-6">
-        <h2 className="text-2xl font-bold text-gray-900 mb-2">Sign In</h2>
-        <p className="text-gray-600">Enter your credentials to access your account</p>
+        <h2 className="text-2xl font-bold text-gray-900 mb-1">Sign In</h2>
+        <p className="text-gray-500 text-sm">Enter your credentials to access your account</p>
       </div>
-      <form onSubmit={handleSubmit} className="space-y-5">
+      <form onSubmit={handleSubmit} className="space-y-4">
         <TextField
           label="Email"
           type="email"
@@ -79,9 +79,9 @@ export function LoginContent() {
         <SubmitButton type="submit" loading={form.loading}>
           Sign In
         </SubmitButton>
-        <div className="text-center">
+        <div className="text-center pt-2">
           <a
-            className="text-blue-600 hover:text-blue-700 font-medium transition-colors"
+            className="text-blue-600 hover:text-blue-700 text-sm transition-colors"
             href="/auth/forgot-password"
           >
             Forgot your password?

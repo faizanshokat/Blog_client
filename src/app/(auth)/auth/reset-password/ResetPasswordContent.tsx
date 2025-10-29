@@ -52,13 +52,13 @@ export function ResetPasswordContent() {
   return (
     <AuthLayout 
       title="Reset Password" 
-      subtitle={<>Remember your password? <a href="/auth/login" className="text-blue-600 hover:text-blue-700 font-medium transition-colors">Sign in here</a></>}
+      subtitle={<>Remember your password? <a href="/auth/login" className="text-blue-600 hover:text-blue-700 transition-colors">Sign in here</a></>}
     >
       <div className="mb-6">
-        <h2 className="text-2xl font-bold text-gray-900 mb-2">Set New Password</h2>
-        <p className="text-gray-600">Enter your new password below</p>
+        <h2 className="text-2xl font-bold text-gray-900 mb-1">Set New Password</h2>
+        <p className="text-gray-500 text-sm">Enter your new password below</p>
       </div>
-      <form onSubmit={submit} className="space-y-5">
+      <form onSubmit={submit} className="space-y-4">
         <PasswordField
           label="New Password"
           placeholder="Min. 8 characters"

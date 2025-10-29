@@ -46,14 +46,14 @@ export default function RegisterPage() {
   return (
     <RequireAnon>
       <AuthLayout 
-        title="Join LabVerse" 
-        subtitle={<>Already have an account? <a href="/auth/login" className="text-blue-600 hover:text-blue-700 font-medium transition-colors">Sign in here</a></>}
+        title="Join BlogVerse" 
+        subtitle={<>Already have an account? <a href="/auth/login" className="text-blue-600 hover:text-blue-700 transition-colors">Sign in here</a></>}
       >
         <div className="mb-6">
-          <h2 className="text-2xl font-bold text-gray-900 mb-2">Create Account</h2>
-          <p className="text-gray-600">Fill in your details to get started</p>
+          <h2 className="text-2xl font-bold text-gray-900 mb-1">Create Account</h2>
+          <p className="text-gray-500 text-sm">Fill in your details to get started</p>
         </div>
-        <form onSubmit={handleSubmit} className="space-y-5">
+        <form onSubmit={handleSubmit} className="space-y-4">
           <TextField
             label="Username"
             placeholder="Enter your username"

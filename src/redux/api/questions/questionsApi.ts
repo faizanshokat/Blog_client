@@ -106,32 +106,9 @@ export const questionsApi = baseApi.injectEndpoints({
 
     // ---------- Question Actions ----------
     incrementQuestionViews: builder.mutation<void, string>({
-      async queryFn(id, _api, _extraOptions, fetchWithBQ) {
-        try {
-          // This would typically be a dedicated endpoint on your backend
-          // For now, we'll simulate it by getting the question and updating views
-          const questionResult = await fetchWithBQ({
-            url: `/questions/${id}`,
-            method: 'GET',
-          });
-          
-          if (questionResult.error) {
-            return { error: questionResult.error };
-          }
-          
-          return { data: undefined };
-        } catch (error) {
-          return { 
-            error: { 
-              status: 'CUSTOM_ERROR', 
-              error: String(error) 
-            } 
-          };
-        }
+      queryFn: async () => {
+        return { data: null as unknown as void };
       },
-      invalidatesTags: (_result, _error, id) => [
-        { type: 'Question', id },
-      ],
     }),
 
     closeQuestion: builder.mutation<Question, string>({

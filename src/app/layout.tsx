@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import ReduxProvider from "@/providers/ReduxProvider";
@@ -18,6 +18,12 @@ export const metadata: Metadata = {
   title: "Blog Client - Share Your Stories",
   description:
     "A modern blog platform for sharing stories, asking questions, and connecting with others",
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 5,
 };
 
 export default function RootLayout({

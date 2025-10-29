@@ -36,13 +36,13 @@ export default function ForgotPasswordPage() {
     <RequireAnon>
       <AuthLayout 
         title="Reset Password" 
-        subtitle={<>Remember your password? <a href="/auth/login" className="text-blue-600 hover:text-blue-700 font-medium transition-colors">Sign in here</a></>}
+        subtitle={<>Remember your password? <a href="/auth/login" className="text-blue-600 hover:text-blue-700 transition-colors">Sign in here</a></>}
       >
         <div className="mb-6">
-          <h2 className="text-2xl font-bold text-gray-900 mb-2">Forgot Password</h2>
-          <p className="text-gray-600">Enter your email to receive a reset link</p>
+          <h2 className="text-2xl font-bold text-gray-900 mb-1">Forgot Password</h2>
+          <p className="text-gray-500 text-sm">Enter your email to receive a reset link</p>
         </div>
-        <form onSubmit={onSubmit} className="space-y-5">
+        <form onSubmit={onSubmit} className="space-y-4">
           <TextField
             label="Email"
             type="email"

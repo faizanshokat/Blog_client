@@ -56,98 +56,98 @@ export function SearchContent() {
   }, [queryParam]);
   
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-gradient-to-br from-gray-50 via-cyan-50 to-blue-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Search Header */}
-        <div className="mb-8">
-          <h1 className="text-3xl font-bold text-gray-900 mb-4">Search</h1>
+        <div className="mb-8 text-center">
+          <div className="inline-flex items-center justify-center w-16 h-16 rounded-3xl bg-gradient-to-br from-cyan-500 to-blue-600 text-white mb-4 shadow-xl">
+            <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+          </div>
+          <h1 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-6">Search</h1>
           
           {/* Search Bar */}
-          <Card>
-            <div className="relative">
-              <svg
-                className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
-                />
+          <div className="relative max-w-3xl mx-auto">
+            <div className="absolute left-4 top-1/2 -translate-y-1/2 text-cyan-500">
+              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
               </svg>
-              <input
-                type="text"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search posts, questions, categories, tags..."
-                className="w-full pl-10 pr-4 py-3 border-0 focus:ring-0 text-gray-900 text-lg"
-                autoFocus
-              />
             </div>
-          </Card>
+            <input
+              type="text"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Search posts, questions, categories, tags..."
+              className="w-full pl-14 pr-6 py-4 border-2 border-gray-200 dark:border-gray-700 rounded-2xl shadow-xl focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 dark:bg-gray-800 dark:text-white transition-all text-lg"
+              autoFocus
+            />
+          </div>
         </div>
         
         {query && (
           <>
             {/* Results Summary */}
-            <div className="mb-6">
-              <p className="text-gray-600">
-                Found <span className="font-semibold text-gray-900">{totalResults}</span> results for &quot;<span className="font-semibold text-gray-900">{query}</span>&quot;
-              </p>
+            <div className="mb-8 text-center">
+              <div className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-cyan-500 to-blue-600 text-white rounded-xl shadow-lg">
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+                </svg>
+                <span className="font-bold text-lg">{totalResults}</span>
+                <span>results for</span>
+                <span className="font-bold">&quot;{query}&quot;</span>
+              </div>
             </div>
             
             {/* Tabs */}
-            <Card className="mb-6">
-              <div className="flex items-center gap-2 overflow-x-auto">
+            <Card className="mb-8 border-2 shadow-xl">
+              <div className="flex flex-wrap items-center gap-3">
                 <button
                   onClick={() => setActiveTab('all')}
-                  className={`px-4 py-2 rounded-lg font-medium transition-colors whitespace-nowrap ${
+                  className={`px-6 py-3 rounded-xl font-semibold transition-all whitespace-nowrap ${
                     activeTab === 'all'
-                      ? 'bg-blue-600 text-white'
-                      : 'text-gray-600 hover:bg-gray-100'
+                      ? 'bg-gradient-to-r from-cyan-500 to-blue-600 text-white shadow-lg scale-105'
+                      : 'text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700'
                   }`}
                 >
                   All ({totalResults})
                 </button>
                 <button
                   onClick={() => setActiveTab('posts')}
-                  className={`px-4 py-2 rounded-lg font-medium transition-colors whitespace-nowrap ${
+                  className={`px-6 py-3 rounded-xl font-semibold transition-all whitespace-nowrap ${
                     activeTab === 'posts'
-                      ? 'bg-blue-600 text-white'
-                      : 'text-gray-600 hover:bg-gray-100'
+                      ? 'bg-gradient-to-r from-blue-500 to-indigo-600 text-white shadow-lg scale-105'
+                      : 'text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700'
                   }`}
                 >
                   Posts ({filteredPosts.length})
                 </button>
                 <button
                   onClick={() => setActiveTab('questions')}
-                  className={`px-4 py-2 rounded-lg font-medium transition-colors whitespace-nowrap ${
+                  className={`px-6 py-3 rounded-xl font-semibold transition-all whitespace-nowrap ${
                     activeTab === 'questions'
-                      ? 'bg-blue-600 text-white'
-                      : 'text-gray-600 hover:bg-gray-100'
+                      ? 'bg-gradient-to-r from-green-500 to-emerald-600 text-white shadow-lg scale-105'
+                      : 'text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700'
                   }`}
                 >
                   Questions ({filteredQuestions.length})
                 </button>
                 <button
                   onClick={() => setActiveTab('categories')}
-                  className={`px-4 py-2 rounded-lg font-medium transition-colors whitespace-nowrap ${
+                  className={`px-6 py-3 rounded-xl font-semibold transition-all whitespace-nowrap ${
                     activeTab === 'categories'
-                      ? 'bg-blue-600 text-white'
-                      : 'text-gray-600 hover:bg-gray-100'
+                      ? 'bg-gradient-to-r from-orange-500 to-red-600 text-white shadow-lg scale-105'
+                      : 'text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700'
                   }`}
                 >
                   Categories ({filteredCategories.length})
                 </button>
                 <button
                   onClick={() => setActiveTab('tags')}
-                  className={`px-4 py-2 rounded-lg font-medium transition-colors whitespace-nowrap ${
+                  className={`px-6 py-3 rounded-xl font-semibold transition-all whitespace-nowrap ${
                     activeTab === 'tags'
-                      ? 'bg-blue-600 text-white'
-                      : 'text-gray-600 hover:bg-gray-100'
+                      ? 'bg-gradient-to-r from-pink-500 to-purple-600 text-white shadow-lg scale-105'
+                      : 'text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700'
                   }`}
                 >
                   Tags ({filteredTags.length})
@@ -161,12 +161,14 @@ export function SearchContent() {
               {activeTab === 'all' && (
                 <>
                   {totalResults === 0 ? (
-                    <Card className="p-12 text-center">
-                      <svg className="w-20 h-20 mx-auto text-gray-400 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                      </svg>
-                      <h3 className="text-lg font-semibold text-gray-900 mb-2">No results found</h3>
-                      <p className="text-gray-600">Try adjusting your search terms or browse our content</p>
+                    <Card className="p-12 text-center border-2 shadow-xl">
+                      <div className="inline-flex items-center justify-center w-24 h-24 rounded-full bg-gradient-to-br from-cyan-100 to-blue-100 dark:from-cyan-900/20 dark:to-blue-900/20 mb-6">
+                        <svg className="w-12 h-12 text-cyan-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                        </svg>
+                      </div>
+                      <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-3">No results found</h3>
+                      <p className="text-base text-gray-600 dark:text-gray-300">Try adjusting your search terms or browse our content</p>
                     </Card>
                   ) : (
                     <>
@@ -366,12 +368,14 @@ export function SearchContent() {
         )}
         
         {!query && (
-          <Card className="p-12 text-center">
-            <svg className="w-20 h-20 mx-auto text-gray-400 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-            </svg>
-            <h3 className="text-lg font-semibold text-gray-900 mb-2">Start searching</h3>
-            <p className="text-gray-600">Enter a search term to find posts, questions, categories, and tags</p>
+          <Card className="p-12 text-center border-2 shadow-xl">
+            <div className="inline-flex items-center justify-center w-24 h-24 rounded-full bg-gradient-to-br from-cyan-100 to-blue-100 dark:from-cyan-900/20 dark:to-blue-900/20 mb-6">
+              <svg className="w-12 h-12 text-cyan-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+              </svg>
+            </div>
+            <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-3">Start searching</h3>
+            <p className="text-base text-gray-600 dark:text-gray-300">Enter a search term to find posts, questions, categories, and tags</p>
           </Card>
         )}
       </div>

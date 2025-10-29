@@ -298,60 +298,138 @@ export default function DashboardPage() {
   const isLoading = postsLoading || questionsLoading || answersLoading;
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100">
+    <div className="min-h-screen bg-gradient-to-br from-gray-50 via-blue-50 to-purple-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Header */}
-        <div className="mb-8">
-          <h1 className="text-3xl font-bold text-gray-900">Dashboard</h1>
-          <p className="mt-2 text-sm text-gray-600">
-            Welcome back! Here&apos;s an overview of your activity.
+        <div className="mb-8 text-center">
+          <div className="inline-flex items-center justify-center w-20 h-20 rounded-3xl bg-gradient-to-br from-blue-500 to-purple-600 text-white mb-4 shadow-xl">
+            <svg
+              className="w-10 h-10"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"
+              />
+            </svg>
+          </div>
+          <h1 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-3">
+            Dashboard
+          </h1>
+          <p className="text-base text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+            Welcome back! Here&apos;s an overview of your activity and
+            performance.
           </p>
+        </div>
+
+        <div className="lg:pl-80">
+          {/* Topbar */}
+          <div className="sticky top-0 z-40 bg-transparent backdrop-blur py-3">
+            <div className="max-w-6xl mx-auto px-3 sm:px-6 flex items-center justify-between">
+              <div className="text-sm text-gray-600 dark:text-gray-300">
+                Dashboard overview
+              </div>
+              <button
+                type="button"
+                aria-label="Toggle sidebar"
+                className="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-white/10 text-sm text-gray-800 dark:text-white"
+              >
+                Toggle
+              </button>
+            </div>
+          </div>
+          <main className="mx-auto w-full max-w-6xl px-3 sm:px-6 py-6 sm:py-8">
+            {/* dashboard cards */}
+          </main>
         </div>
 
         {/* Stats Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-          {stats.map((stat, index) => (
-            <Link key={index} href={stat.link}>
-              <Card className="hover:shadow-lg transition-shadow cursor-pointer">
-                <div className="flex items-center">
-                  <div className={`${stat.color} p-3 rounded-lg text-white`}>
-                    {stat.icon}
-                  </div>
-                  <div className="ml-4">
-                    <p className="text-sm font-medium text-gray-600">
-                      {stat.label}
-                    </p>
-                    <p className="text-2xl font-bold text-gray-900">
-                      {isLoading ? "..." : stat.value}
-                    </p>
-                  </div>
-                </div>
-              </Card>
-            </Link>
-          ))}
-        </div>
+          {stats.map((stat, index) => {
+            const gradients = [
+              "from-blue-500 to-cyan-500",
+              "from-green-500 to-emerald-500",
+              "from-yellow-500 to-orange-500",
+              "from-purple-500 to-pink-500",
+              "from-red-500 to-rose-500",
+              "from-indigo-500 to-blue-500",
+              "from-teal-500 to-cyan-500",
+              "from-orange-500 to-red-500",
+            ];
+            const gradient = gradients[index % gradients.length];
 
-        {/* Quick Actions */}
-        <div className="mb-8">
-          <h2 className="text-xl font-bold text-gray-900 mb-4">
-            Quick Actions
-          </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {quickActions.map((action, index) => (
-              <Link key={index} href={action.link}>
+            return (
+              <Link key={index} href={stat.link}>
                 <Card
-                  className={`${action.color} transition-all cursor-pointer h-full`}
+                  className={`bg-gradient-to-br ${gradient} text-white border-0 shadow-xl hover:shadow-2xl hover:scale-105 transition-all cursor-pointer`}
                 >
                   <div className="flex flex-col items-center text-center p-2">
-                    {action.icon}
-                    <h3 className="mt-3 font-semibold">{action.label}</h3>
-                    <p className="mt-1 text-sm opacity-75">
-                      {action.description}
+                    <div className="w-12 h-12 rounded-full bg-white/20 flex items-center justify-center mb-3">
+                      {stat.icon}
+                    </div>
+                    <p className="text-sm opacity-90 mb-1">{stat.label}</p>
+                    <p className="text-3xl font-bold">
+                      {isLoading ? "..." : stat.value}
                     </p>
                   </div>
                 </Card>
               </Link>
-            ))}
+            );
+          })}
+        </div>
+
+        {/* Quick Actions */}
+        <div className="mb-12">
+          <div className="flex items-center gap-3 mb-6">
+            <div className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-gradient-to-br from-green-500 to-emerald-500 text-white">
+              <svg
+                className="w-5 h-5"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M13 10V3L4 14h7v7l9-11h-7z"
+                />
+              </svg>
+            </div>
+            <h2 className="text-3xl font-bold text-gray-900 dark:text-white">
+              Quick Actions
+            </h2>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {quickActions.map((action, index) => {
+              const gradients = [
+                "from-blue-500 to-cyan-500",
+                "from-green-500 to-emerald-500",
+                "from-yellow-500 to-orange-500",
+                "from-purple-500 to-pink-500",
+              ];
+              const gradient = gradients[index % gradients.length];
+
+              return (
+                <Link key={index} href={action.link}>
+                  <Card
+                    className={`bg-gradient-to-br ${gradient} text-white border-0 shadow-xl hover:shadow-2xl hover:scale-105 transition-all cursor-pointer h-full`}
+                  >
+                    <div className="flex flex-col items-center text-center p-4">
+                      <div className="w-16 h-16 rounded-2xl bg-white/20 flex items-center justify-center mb-4">
+                        {action.icon}
+                      </div>
+                      <h3 className="text-lg font-bold mb-2">{action.label}</h3>
+                      <p className="text-sm opacity-90">{action.description}</p>
+                    </div>
+                  </Card>
+                </Link>
+              );
+            })}
           </div>
         </div>
 
@@ -359,13 +437,32 @@ export default function DashboardPage() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           {/* Recent Posts */}
           <div className="lg:col-span-2">
-            <div className="flex items-center justify-between mb-4">
-              <h2 className="text-xl font-bold text-gray-900">Recent Posts</h2>
+            <div className="flex items-center justify-between mb-6">
+              <div className="flex items-center gap-3">
+                <div className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-gradient-to-br from-blue-500 to-cyan-500 text-white">
+                  <svg
+                    className="w-5 h-5"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+                    />
+                  </svg>
+                </div>
+                <h2 className="text-2xl font-bold text-gray-900 dark:text-white">
+                  Recent Posts
+                </h2>
+              </div>
               <Link href="/posts">
-                <Button variant="ghost" size="sm">
+                <button className="inline-flex items-center gap-2 px-4 py-2 text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-900/20 rounded-xl transition-all">
                   View All
                   <svg
-                    className="w-4 h-4 ml-1"
+                    className="w-4 h-4"
                     fill="none"
                     stroke="currentColor"
                     viewBox="0 0 24 24"
@@ -377,19 +474,71 @@ export default function DashboardPage() {
                       d="M9 5l7 7-7 7"
                     />
                   </svg>
-                </Button>
+                </button>
               </Link>
             </div>
             <div className="space-y-4">
               {postsLoading ? (
-                <Card className="p-8 text-center text-gray-500">
-                  Loading posts...
+                <Card className="p-12 text-center border-2 shadow-xl">
+                  <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-gradient-to-br from-blue-500 to-cyan-500 text-white mb-4 animate-pulse">
+                    <svg
+                      className="w-8 h-8"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+                      />
+                    </svg>
+                  </div>
+                  <p className="text-gray-600 dark:text-gray-300 text-lg">
+                    Loading posts...
+                  </p>
                 </Card>
               ) : recentPosts.length === 0 ? (
-                <Card className="p-8 text-center">
-                  <p className="text-gray-500 mb-4">No posts yet</p>
+                <Card className="p-12 text-center border-2 shadow-xl">
+                  <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-gradient-to-br from-blue-100 to-cyan-100 dark:from-blue-900/20 dark:to-cyan-900/20 mb-6">
+                    <svg
+                      className="w-10 h-10 text-blue-500"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+                      />
+                    </svg>
+                  </div>
+                  <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-3">
+                    No posts yet
+                  </h3>
+                  <p className="text-gray-600 dark:text-gray-300 mb-6">
+                    Start creating content to see it here
+                  </p>
                   <Link href="/posts/create">
-                    <Button variant="primary">Create Your First Post</Button>
+                    <button className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-blue-500 to-cyan-500 text-white rounded-xl hover:shadow-xl transition-all hover:scale-105">
+                      <svg
+                        className="w-5 h-5"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth={2}
+                          d="M12 4v16m8-8H4"
+                        />
+                      </svg>
+                      Create Your First Post
+                    </button>
                   </Link>
                 </Card>
               ) : (
@@ -402,16 +551,33 @@ export default function DashboardPage() {
 
           {/* Activity Summary */}
           <div>
-            <h2 className="text-xl font-bold text-gray-900 mb-4">
-              Activity Summary
-            </h2>
-            <Card>
+            <div className="flex items-center gap-3 mb-6">
+              <div className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-gradient-to-br from-purple-500 to-pink-500 text-white">
+                <svg
+                  className="w-5 h-5"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"
+                  />
+                </svg>
+              </div>
+              <h2 className="text-2xl font-bold text-gray-900 dark:text-white">
+                Activity Summary
+              </h2>
+            </div>
+            <Card className="border-2 shadow-xl">
               <div className="space-y-4">
-                <div className="flex items-center justify-between pb-4 border-b border-gray-200">
+                <div className="flex items-center justify-between pb-4 border-b border-gray-200 dark:border-gray-700">
                   <div className="flex items-center">
-                    <div className="bg-blue-100 p-2 rounded-lg">
+                    <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-500 to-cyan-500 flex items-center justify-center">
                       <svg
-                        className="w-5 h-5 text-blue-600"
+                        className="w-5 h-5 text-white"
                         fill="none"
                         stroke="currentColor"
                         viewBox="0 0 24 24"
@@ -425,23 +591,25 @@ export default function DashboardPage() {
                       </svg>
                     </div>
                     <div className="ml-3">
-                      <p className="text-sm font-medium text-gray-900">Posts</p>
-                      <p className="text-xs text-gray-500">
+                      <p className="text-sm font-bold text-gray-900 dark:text-white">
+                        Posts
+                      </p>
+                      <p className="text-xs text-gray-500 dark:text-gray-400">
                         {publishedPosts.length} published, {draftPosts.length}{" "}
                         drafts
                       </p>
                     </div>
                   </div>
-                  <span className="text-lg font-bold text-gray-900">
+                  <span className="text-xl font-bold text-gray-900 dark:text-white">
                     {posts.length}
                   </span>
                 </div>
 
-                <div className="flex items-center justify-between pb-4 border-b border-gray-200">
+                <div className="flex items-center justify-between pb-4 border-b border-gray-200 dark:border-gray-700">
                   <div className="flex items-center">
-                    <div className="bg-green-100 p-2 rounded-lg">
+                    <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-green-500 to-emerald-500 flex items-center justify-center">
                       <svg
-                        className="w-5 h-5 text-green-600"
+                        className="w-5 h-5 text-white"
                         fill="none"
                         stroke="currentColor"
                         viewBox="0 0 24 24"
@@ -455,25 +623,25 @@ export default function DashboardPage() {
                       </svg>
                     </div>
                     <div className="ml-3">
-                      <p className="text-sm font-medium text-gray-900">
+                      <p className="text-sm font-bold text-gray-900 dark:text-white">
                         Questions
                       </p>
-                      <p className="text-xs text-gray-500">
+                      <p className="text-xs text-gray-500 dark:text-gray-400">
                         {openQuestions.length} open, {answeredQuestions.length}{" "}
                         answered
                       </p>
                     </div>
                   </div>
-                  <span className="text-lg font-bold text-gray-900">
+                  <span className="text-xl font-bold text-gray-900 dark:text-white">
                     {questions.length}
                   </span>
                 </div>
 
-                <div className="flex items-center justify-between pb-4 border-b border-gray-200">
+                <div className="flex items-center justify-between pb-4 border-b border-gray-200 dark:border-gray-700">
                   <div className="flex items-center">
-                    <div className="bg-purple-100 p-2 rounded-lg">
+                    <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center">
                       <svg
-                        className="w-5 h-5 text-purple-600"
+                        className="w-5 h-5 text-white"
                         fill="none"
                         stroke="currentColor"
                         viewBox="0 0 24 24"
@@ -493,22 +661,24 @@ export default function DashboardPage() {
                       </svg>
                     </div>
                     <div className="ml-3">
-                      <p className="text-sm font-medium text-gray-900">
+                      <p className="text-sm font-bold text-gray-900 dark:text-white">
                         Total Views
                       </p>
-                      <p className="text-xs text-gray-500">Across all posts</p>
+                      <p className="text-xs text-gray-500 dark:text-gray-400">
+                        Across all posts
+                      </p>
                     </div>
                   </div>
-                  <span className="text-lg font-bold text-gray-900">
+                  <span className="text-xl font-bold text-gray-900 dark:text-white">
                     {totalViews.toLocaleString()}
                   </span>
                 </div>
 
                 <div className="flex items-center justify-between">
                   <div className="flex items-center">
-                    <div className="bg-red-100 p-2 rounded-lg">
+                    <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-red-500 to-rose-500 flex items-center justify-center">
                       <svg
-                        className="w-5 h-5 text-red-600"
+                        className="w-5 h-5 text-white"
                         fill="none"
                         stroke="currentColor"
                         viewBox="0 0 24 24"
@@ -522,13 +692,15 @@ export default function DashboardPage() {
                       </svg>
                     </div>
                     <div className="ml-3">
-                      <p className="text-sm font-medium text-gray-900">
+                      <p className="text-sm font-bold text-gray-900 dark:text-white">
                         Total Likes
                       </p>
-                      <p className="text-xs text-gray-500">Across all posts</p>
+                      <p className="text-xs text-gray-500 dark:text-gray-400">
+                        Across all posts
+                      </p>
                     </div>
                   </div>
-                  <span className="text-lg font-bold text-gray-900">
+                  <span className="text-xl font-bold text-gray-900 dark:text-white">
                     {totalLikes.toLocaleString()}
                   </span>
                 </div>
@@ -536,11 +708,11 @@ export default function DashboardPage() {
             </Card>
 
             {/* Engagement Tips */}
-            <Card className="mt-6 bg-gradient-to-br from-blue-50 to-indigo-50 border-blue-200">
-              <div className="flex items-start">
-                <div className="bg-blue-600 p-2 rounded-lg text-white">
+            <Card className="mt-6 bg-gradient-to-br from-yellow-50 to-orange-50 dark:from-yellow-900/20 dark:to-orange-900/20 border-2 border-yellow-200 dark:border-yellow-800 shadow-xl">
+              <div className="flex items-start gap-4 p-2">
+                <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-gradient-to-br from-yellow-500 to-orange-500 text-white flex-shrink-0 shadow-lg">
                   <svg
-                    className="w-5 h-5"
+                    className="w-6 h-6"
                     fill="none"
                     stroke="currentColor"
                     viewBox="0 0 24 24"
@@ -553,13 +725,20 @@ export default function DashboardPage() {
                     />
                   </svg>
                 </div>
-                <div className="ml-3">
-                  <h3 className="text-sm font-semibold text-gray-900">
+                <div>
+                  <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-2 flex items-center gap-2">
                     Quick Tip
+                    <svg
+                      className="w-5 h-5 text-yellow-500"
+                      fill="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+                    </svg>
                   </h3>
-                  <p className="mt-1 text-sm text-gray-600">
+                  <p className="text-base text-gray-700 dark:text-gray-300 leading-relaxed">
                     Engaging with questions can help you build authority and
-                    reach more readers!
+                    reach more readers! Stay active in the community.
                   </p>
                 </div>
               </div>

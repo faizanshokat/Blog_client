@@ -57,9 +57,9 @@ export function PostEditor({
   }
 
   return (
-    <div className="border border-gray-300 rounded-lg overflow-hidden">
+    <div className="border-2 border-gray-300 dark:border-gray-600 rounded-xl overflow-hidden bg-white dark:bg-gray-800 shadow-sm">
       {editable && <Toolbar editor={editor} />}
-      <div className="p-4">
+      <div className="p-6 min-h-[400px]">
         <EditorContent editor={editor} placeholder={placeholder} />
       </div>
     </div>

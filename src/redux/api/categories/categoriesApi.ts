@@ -52,8 +52,10 @@ export const categoriesApi = baseApi.injectEndpoints({
 
     getCategoryById: builder.query<Category, string>({
       query: (id) => ({ url: `/categories/${id}`, method: 'GET' }),
-      transformResponse: (res: ApiEnvelope<Category>) => 
-        res.data ?? ({} as Category),
+      transformResponse: (res: ApiEnvelope<Category> | Category) => {
+        if (res && 'data' in res) return res.data ?? ({} as Category);
+        return res as Category;
+      },
       providesTags: (_result, _error, id) => [{ type: 'Category', id }],
     }),
 
@@ -95,7 +97,11 @@ export const categoriesApi = baseApi.injectEndpoints({
         url: `/categories/${categoryId}/posts`, 
         method: 'GET' 
       }),
-      transformResponse: (res: ApiEnvelope<Post[]>) => res.data ?? [],
+      transformResponse: (res: ApiEnvelope<Post[]> | Post[]) => {
+        if (Array.isArray(res)) return res;
+        if (res && 'data' in res) return res.data ?? [];
+        return [];
+      },
       providesTags: (_result, _error, categoryId) => [
         { type: 'CategoryPosts', id: categoryId },
       ],

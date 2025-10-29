@@ -21,6 +21,10 @@ const nextConfig: NextConfig = {
         protocol: 'https',
         hostname: '**.example.com',
       },
+      {
+        protocol: 'https',
+        hostname: 'images.unsplash.com',
+      },
     ],
     // Use unoptimized for development to avoid 404 errors
     unoptimized: process.env.NODE_ENV === 'development',

@@ -78,8 +78,8 @@ export default function PostsPage() {
       {/* Header */}
       <div className="flex items-center justify-between mb-8">
         <div>
-          <h1 className="text-3xl font-bold text-gray-900 dark:text-white">Posts</h1>
-          <p className="mt-1 text-sm text-gray-600 dark:text-gray-400">
+          <h1 className="text-4xl font-bold text-gray-900 dark:text-white">Manage Posts</h1>
+          <p className="mt-2 text-base text-gray-700 dark:text-gray-300">
             Manage and view all your blog posts
           </p>
         </div>

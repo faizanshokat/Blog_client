@@ -17,8 +17,8 @@ export const postsApi = baseApi.injectEndpoints({
     getAllPosts: builder.query<Post[], PostFilters | void>({
       query: (filters) => {
         const params = new URLSearchParams();
-        if (filters?.categoryId) params.append('category', filters.categoryId);
-        if (filters?.userId) params.append('user', filters.userId);
+        if (filters?.categoryId) params.append('categoryId', filters.categoryId);
+        if (filters?.userId) params.append('userId', filters.userId);
         
         return {
           url: `/posts${params.toString() ? `?${params.toString()}` : ''}`,
@@ -102,7 +102,7 @@ export const postsApi = baseApi.injectEndpoints({
         };
       },
       transformResponse: (res: ApiEnvelope<Post>) => res.data ?? ({} as Post),
-      invalidatesTags: [{ type: 'Post', id: 'LIST' }],
+      invalidatesTags: [{ type: 'Post', id: 'LIST' }, { type: 'UserPosts', id: 'LIST' }],
     }),
 
     updatePost: builder.mutation<Post, { id: string; data: UpdatePostDto | FormData }>({
@@ -126,6 +126,7 @@ export const postsApi = baseApi.injectEndpoints({
       invalidatesTags: (_result, _error, { id }) => [
         { type: 'Post', id },
         { type: 'Post', id: 'LIST' },
+        { type: 'UserPosts', id: 'LIST' },
       ],
     }),
 
@@ -134,13 +135,17 @@ export const postsApi = baseApi.injectEndpoints({
       invalidatesTags: (_result, _error, id) => [
         { type: 'Post', id },
         { type: 'Post', id: 'LIST' },
+        { type: 'UserPosts', id: 'LIST' },
       ],
     }),
 
     // ---------- Post Relations ----------
     getPostComments: builder.query<Comment[], string>({
-      query: (postId) => ({ url: `/posts/${postId}/comments`, method: 'GET' }),
-      transformResponse: (res: ApiEnvelope<Comment[]>) => res.data ?? [],
+      query: (postId) => ({ url: `/comments?post_id=${postId}`, method: 'GET' }),
+      transformResponse: (res: ApiEnvelope<Comment[]> | Comment[]) => {
+        if (Array.isArray(res)) return res;
+        return res.data ?? [];
+      },
       providesTags: (_result, _error, postId) => [
         { type: 'PostComments', id: postId },
       ],

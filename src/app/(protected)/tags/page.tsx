@@ -4,9 +4,9 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { useGetAllTagsQuery } from '@/redux/api/tags/tagsApi';
 import { useGetAllPostsQuery } from '@/redux/api/posts/postsApi';
+import Header from '@/components/layout/Header';
+import Footer from '@/components/layout/Footer';
 import { Card } from '@/components/ui/Card';
-import { Button } from '@/components/ui/Button';
-import { Badge } from '@/components/ui/Badge';
 
 export default function TagsPage() {
   const [search, setSearch] = useState('');
@@ -78,8 +78,10 @@ export default function TagsPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-50 via-pink-50 to-purple-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <>
+      <Header />
+      <div className="min-h-screen bg-gradient-to-br from-gray-50 via-pink-50 to-purple-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         {/* Header */}
         <div className="mb-8 text-center">
           <div className="inline-flex items-center justify-center w-20 h-20 rounded-3xl bg-gradient-to-br from-pink-500 to-purple-600 text-white mb-4 shadow-xl">
@@ -344,7 +346,9 @@ export default function TagsPage() {
             </div>
           </div>
         </Card>
+        </div>
       </div>
-    </div>
+      <Footer />
+    </>
   );
 }

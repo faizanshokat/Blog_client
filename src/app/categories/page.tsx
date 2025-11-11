@@ -2,19 +2,24 @@
 
 import Link from "next/link";
 import { useGetAllCategoriesQuery } from "@/redux/api/categories/categoriesApi";
-import PublicLayout from "@/components/layout/PublicLayout";
-import { Loader2, FolderOpen } from "lucide-react";
+import Header from "@/components/layout/Header";
+import Footer from "@/components/layout/Footer";
+import { Loader2, FolderOpen, TrendingUp, Sparkles } from "lucide-react";
 
 export default function CategoriesPage() {
   const { data: categories = [], isLoading } = useGetAllCategoriesQuery();
 
   return (
-    <PublicLayout>
-      <div className="py-12 bg-gradient-to-b from-gray-50 to-white dark:from-gray-800/50 dark:to-gray-900">
+    <>
+      <Header />
+      <div className="min-h-screen py-16 bg-gradient-to-br from-gray-50 via-purple-50 to-blue-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h1 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-4">All Categories</h1>
-            <p className="text-xl text-gray-600 dark:text-gray-400">Explore topics that interest you</p>
+          <div className="text-center mb-16">
+            <div className="inline-flex items-center justify-center w-20 h-20 rounded-3xl bg-gradient-to-br from-purple-500 to-blue-600 text-white mb-6 shadow-2xl">
+              <Sparkles className="w-10 h-10" />
+            </div>
+            <h1 className="text-5xl md:text-6xl font-bold text-gray-900 dark:text-white mb-4">Explore Categories</h1>
+            <p className="text-xl text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">Discover amazing content across different topics</p>
           </div>
 
           {isLoading ? (
@@ -30,7 +35,7 @@ export default function CategoriesPage() {
               <p className="text-gray-600 dark:text-gray-400">Categories will appear here once created.</p>
             </div>
           ) : (
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
               {categories.map((category, index) => {
                 const gradients = [
                   "from-blue-500 to-cyan-500",
@@ -49,17 +54,28 @@ export default function CategoriesPage() {
                   <Link
                     key={category.id}
                     href={`/categories/${category.id}`}
-                    className="group p-8 bg-white dark:bg-gray-800 rounded-2xl border-2 border-gray-200 dark:border-gray-700 hover:border-transparent hover:shadow-xl transition-all duration-300 text-center transform hover:-translate-y-2"
+                    className="group relative overflow-hidden"
                   >
-                    <div className={`h-24 w-24 mx-auto mb-4 rounded-2xl bg-gradient-to-br ${gradient} flex items-center justify-center text-4xl font-bold text-white shadow-lg transform group-hover:scale-110 group-hover:rotate-6 transition-all duration-300`}>
-                      {category.name?.charAt(0) || "C"}
+                    <div className="p-8 bg-white dark:bg-gray-800 rounded-3xl border-2 border-gray-200 dark:border-gray-700 hover:border-transparent hover:shadow-2xl transition-all duration-300 text-center transform hover:-translate-y-2 h-full">
+                      <div className={`absolute inset-0 bg-gradient-to-br ${gradient} opacity-0 group-hover:opacity-5 transition-opacity duration-300`} />
+                      <div className="relative">
+                        <div className={`h-28 w-28 mx-auto mb-6 rounded-3xl bg-gradient-to-br ${gradient} flex items-center justify-center text-5xl font-bold text-white shadow-xl transform group-hover:scale-110 group-hover:rotate-3 transition-all duration-300`}>
+                          {category.name?.charAt(0) || "C"}
+                        </div>
+                        <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-3 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-purple-600 group-hover:to-blue-600 transition-all">
+                          {category.name}
+                        </h3>
+                        {category.description && (
+                          <p className="text-sm text-gray-600 dark:text-gray-400 mb-4 line-clamp-2">
+                            {category.description}
+                          </p>
+                        )}
+                        <div className="flex items-center justify-center gap-2 text-sm font-semibold text-gray-700 dark:text-gray-300">
+                          <TrendingUp className="w-4 h-4" />
+                          <span>{postCount} {postCount === 1 ? "post" : "posts"}</span>
+                        </div>
+                      </div>
                     </div>
-                    <h3 className="text-lg font-bold text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors mb-2">
-                      {category.name}
-                    </h3>
-                    <p className="text-sm text-gray-600 dark:text-gray-400">
-                      {postCount} {postCount === 1 ? "post" : "posts"}
-                    </p>
                   </Link>
                 );
               })}
@@ -67,6 +83,7 @@ export default function CategoriesPage() {
           )}
         </div>
       </div>
-    </PublicLayout>
+      <Footer />
+    </>
   );
 }

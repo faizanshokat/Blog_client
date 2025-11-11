@@ -1,3 +1,6 @@
+import { Category } from "../categories/categoryTypes";
+import { User } from "../users/userTypes";
+
 // Main Entity
 export interface Draft {
   id: string;
@@ -9,28 +12,6 @@ export interface Draft {
   updated_at: Date | string;
   user?: User;
   category?: Category;
-}
-
-// Related Entities
-export interface User {
-  id: string;
-  name: string;
-  email: string;
-  avatar?: string;
-  // Add other user fields
-}
-
-export interface Category {
-  id: string;
-  name: string;
-  slug: string;
-  parent_id?: string | null;
-  posts_count: number;
-  followers_count: number;
-  is_active: boolean;
-  created_at: Date | string;
-  updated_at: Date | string;
-  // Add other category fields
 }
 
 // DTOs

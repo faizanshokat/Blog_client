@@ -1,3 +1,5 @@
+import { User } from "../users/userTypes";
+
 // Main Entity
 export interface AuthorFollower {
   id: string;
@@ -6,18 +8,6 @@ export interface AuthorFollower {
   created_at: Date | string;
   follower?: User;
   author?: User;
-}
-
-// Related Entities
-export interface User {
-  id: string;
-  name: string;
-  email: string;
-  avatar?: string;
-  bio?: string;
-  followers_count?: number;
-  following_count?: number;
-  // Add other user fields
 }
 
 // DTOs

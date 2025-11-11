@@ -50,6 +50,10 @@ export function PostInteractions({
       // Update likes count based on actual reactions
       const likesFromReactions = reactions.filter((r) => r.type === 'like').length;
       setLikesCount(likesFromReactions);
+    } else if (reactions) {
+      // If no userId, still count the likes
+      const likesFromReactions = reactions.filter((r) => r.type === 'like').length;
+      setLikesCount(likesFromReactions);
     }
   }, [reactions, userId]);
 
@@ -127,7 +131,7 @@ export function PostInteractions({
       <button
         onClick={handleLikeClick}
         disabled={isTogglingReaction}
-        className={`flex items-center gap-1 transition-colors ${
+        className={`flex items-center gap-1.5 transition-colors ${
           isLiked
             ? 'text-red-600 dark:text-red-400'
             : 'text-gray-600 dark:text-gray-400 hover:text-red-600 dark:hover:text-red-400'
@@ -147,7 +151,7 @@ export function PostInteractions({
             d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"
           />
         </svg>
-        <span>{likesCount.toLocaleString()}</span>
+        <span className="font-medium">{likesCount}</span>
       </button>
 
       {/* Comments - Interactive */}

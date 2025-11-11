@@ -17,9 +17,6 @@ export type RegisterDto = {
   username: string
   email: string
   password: string
-  role?: Role
-  role_id?: string
-  status?: UserStatus
 }
 export type RefreshTokenDto = { refreshToken: string }
 export type ForgotPasswordDto = { email: string }

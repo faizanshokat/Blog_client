@@ -5,7 +5,6 @@ import Image from "next/image";
 import PublicLayout from "@/components/layout/PublicLayout";
 import { useGetAllPostsQuery } from "@/redux/api/posts/postsApi";
 import { useGetAllCategoriesQuery } from "@/redux/api/categories/categoriesApi";
-import { formatRelativeDate } from "@/utils/formatDate";
 import { calculateReadingTime } from "@/utils/readingTime";
 import { PostStatus } from "@/redux/types/posts/postTypes";
 import { Loader2 } from "lucide-react";
@@ -22,7 +21,10 @@ export default function HomePage() {
   }).filter(Boolean);
 
   if (categoryPosts.length === 0) {
-    categoryPosts = publishedPosts.slice(0, 12);
+    categoryPosts = publishedPosts.slice(0, 12).map((post) => ({
+      ...post,
+      categoryName: post.category?.name || "",
+    }));
   }
 
   return (
@@ -67,7 +69,7 @@ export default function HomePage() {
             </div>
           ) : (
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {categoryPosts.map((post: any, index) => {
+              {categoryPosts.map((post: Post, index) => {
                 const readingTime = calculateReadingTime(post.content);
                 const gradients = [
                   "from-blue-500 to-cyan-500",

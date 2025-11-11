@@ -1,7 +1,7 @@
 'use client'
 import { useRouter } from 'next/navigation'
 import { useEffect, useState } from 'react'
-import { useAppSelector, useAppDispatch } from '@/redux/hooks'
+import { useAppSelector } from '@/redux/hooks'
 import { selectUser } from '@/redux/selectors/auth/auth.selectors'
 import { cookies } from '@/utils/cookies'
 

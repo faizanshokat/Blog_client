@@ -1,3 +1,6 @@
+import { Post } from "../posts/postTypes";
+import { User } from "../users/userTypes";
+
 // Enums
 export enum ReactionType {
   LIKE = 'like',
@@ -24,33 +27,6 @@ export interface Reaction {
   created_at: Date | string;
   user?: User;
   post?: Post;
-}
-
-// Related Entities (minimal definitions)
-export interface User {
-  id: string;
-  name: string;
-  email: string;
-  avatar?: string;
-  // Add other user fields
-}
-
-export interface Post {
-  id: string;
-  title: string;
-  slug: string;
-  content: string;
-  user_id: string;
-  category_id: string;
-  status: string;
-  featured_image?: string;
-  views_count: number;
-  likes_count: number;
-  comments_count: number;
-  published_at: Date | string | null;
-  created_at: Date | string;
-  updated_at: Date | string;
-  // Add other post fields
 }
 
 // DTOs

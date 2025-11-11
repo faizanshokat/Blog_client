@@ -1,3 +1,5 @@
+import { User } from "../users/userTypes";
+
 // Main Entity
 export interface CommentReply {
   id: string;
@@ -19,14 +21,6 @@ export interface Comment {
   created_at: Date | string;
   updated_at: Date | string;
   // Add other comment fields
-}
-
-export interface User {
-  id: string;
-  name: string;
-  email: string;
-  avatar?: string;
-  // Add other user fields
 }
 
 // DTOs

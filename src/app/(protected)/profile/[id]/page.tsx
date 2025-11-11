@@ -5,11 +5,9 @@ import { useParams } from 'next/navigation';
 import Link from 'next/link';
 import { useGetUserByIdQuery } from '@/redux/api/users/userApi';
 import { useGetAllPostsQuery } from '@/redux/api/posts/postsApi';
-import { useGetAllQuestionsQuery } from '@/redux/api/questions/questionsApi';
-import { useGetAllAnswersQuery } from '@/redux/api/answers/answersApi';
+import Header from '@/components/layout/Header';
+import Footer from '@/components/layout/Footer';
 import { Card } from '@/components/ui/Card';
-import { Button } from '@/components/ui/Button';
-import { Badge } from '@/components/ui/Badge';
 import { PostCard } from '@/components/posts/PostCard';
 
 export default function UserProfilePage() {
@@ -17,18 +15,14 @@ export default function UserProfilePage() {
   const userId = params.id as string;
   
   // State
-  const [activeTab, setActiveTab] = useState<'posts' | 'questions' | 'answers' | 'about'>('posts');
+  const [activeTab, setActiveTab] = useState<'posts' | 'about'>('posts');
   
   // Fetch user data
   const { data: user, isLoading: userLoading } = useGetUserByIdQuery(userId);
   const { data: allPosts = [] } = useGetAllPostsQuery();
-  const { data: allQuestions = [] } = useGetAllQuestionsQuery();
-  const { data: allAnswers = [] } = useGetAllAnswersQuery();
   
   // Filter user's content
   const userPosts = allPosts.filter(post => post.user_id === userId);
-  const userQuestions = allQuestions.filter(q => q.user_id === userId);
-  const userAnswers = allAnswers.filter(a => a.user_id === userId);
   
   // Calculate stats
   const totalViews = userPosts.reduce((sum, post) => sum + post.views_count, 0);
@@ -51,7 +45,9 @@ export default function UserProfilePage() {
   
   if (userLoading) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-gray-50 via-indigo-50 to-purple-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 flex items-center justify-center">
+      <>
+        <Header />
+        <div className="min-h-screen bg-gradient-to-br from-gray-50 via-indigo-50 to-purple-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 flex items-center justify-center">
         <div className="text-center">
           <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 text-white mb-4 animate-pulse">
             <svg className="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -60,13 +56,17 @@ export default function UserProfilePage() {
           </div>
           <p className="text-lg text-gray-600 dark:text-gray-300">Loading profile...</p>
         </div>
-      </div>
+        </div>
+        <Footer />
+      </>
     );
   }
   
   if (!user) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-gray-50 via-indigo-50 to-purple-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 flex items-center justify-center">
+      <>
+        <Header />
+        <div className="min-h-screen bg-gradient-to-br from-gray-50 via-indigo-50 to-purple-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 flex items-center justify-center">
         <Card className="max-w-md w-full p-12 text-center border-2 shadow-xl">
           <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-gradient-to-br from-gray-100 to-gray-200 dark:from-gray-700 dark:to-gray-800 mb-6">
             <svg className="w-10 h-10 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -84,13 +84,17 @@ export default function UserProfilePage() {
             </button>
           </Link>
         </Card>
-      </div>
+        </div>
+        <Footer />
+      </>
     );
   }
   
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-50 via-indigo-50 to-purple-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <>
+      <Header />
+      <div className="min-h-screen bg-gradient-to-br from-gray-50 via-indigo-50 to-purple-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         {/* Profile Header */}
         <Card className="mb-8 bg-gradient-to-br from-indigo-50 via-purple-50 to-pink-50 dark:from-gray-800 dark:via-gray-700 dark:to-gray-800 border-2 shadow-xl relative overflow-hidden">
           <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-indigo-200/30 to-purple-200/30 rounded-full blur-3xl"></div>
@@ -135,18 +139,14 @@ export default function UserProfilePage() {
           </div>
           
           {/* Stats */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-6 pt-6 border-t border-gray-200 dark:border-gray-700">
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 mt-6 pt-6 border-t border-gray-200 dark:border-gray-700">
             <div className="text-center p-4 rounded-xl bg-gradient-to-br from-blue-500 to-cyan-500 text-white shadow-lg">
               <div className="text-3xl font-bold mb-1">{userPosts.length}</div>
-              <div className="text-sm opacity-90">Posts</div>
-            </div>
-            <div className="text-center p-4 rounded-xl bg-gradient-to-br from-green-500 to-emerald-500 text-white shadow-lg">
-              <div className="text-3xl font-bold mb-1">{userQuestions.length}</div>
-              <div className="text-sm opacity-90">Questions</div>
+              <div className="text-sm opacity-90">Total Posts</div>
             </div>
             <div className="text-center p-4 rounded-xl bg-gradient-to-br from-purple-500 to-pink-500 text-white shadow-lg">
-              <div className="text-3xl font-bold mb-1">{userAnswers.length}</div>
-              <div className="text-sm opacity-90">Answers</div>
+              <div className="text-3xl font-bold mb-1">{publishedPosts}</div>
+              <div className="text-sm opacity-90">Published</div>
             </div>
             <div className="text-center p-4 rounded-xl bg-gradient-to-br from-orange-500 to-red-500 text-white shadow-lg">
               <div className="text-3xl font-bold mb-1">{totalViews.toLocaleString()}</div>
@@ -167,26 +167,6 @@ export default function UserProfilePage() {
               }`}
             >
               Posts ({userPosts.length})
-            </button>
-            <button
-              onClick={() => setActiveTab('questions')}
-              className={`px-6 py-3 rounded-xl font-semibold transition-all whitespace-nowrap ${
-                activeTab === 'questions'
-                  ? 'bg-gradient-to-r from-green-500 to-emerald-500 text-white shadow-lg scale-105'
-                  : 'text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700'
-              }`}
-            >
-              Questions ({userQuestions.length})
-            </button>
-            <button
-              onClick={() => setActiveTab('answers')}
-              className={`px-6 py-3 rounded-xl font-semibold transition-all whitespace-nowrap ${
-                activeTab === 'answers'
-                  ? 'bg-gradient-to-r from-purple-500 to-pink-500 text-white shadow-lg scale-105'
-                  : 'text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700'
-              }`}
-            >
-              Answers ({userAnswers.length})
             </button>
             <button
               onClick={() => setActiveTab('about')}
@@ -222,117 +202,40 @@ export default function UserProfilePage() {
             </div>
           )}
           
-          {/* Questions Tab */}
-          {activeTab === 'questions' && (
-            <div className="space-y-4">
-              {userQuestions.length === 0 ? (
-                <Card className="p-12 text-center border-2 shadow-xl">
-                  <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-gradient-to-br from-green-100 to-emerald-100 dark:from-green-900/20 dark:to-emerald-900/20 mb-6">
-                    <svg className="w-10 h-10 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                    </svg>
-                  </div>
-                  <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2">No questions yet</h3>
-                  <p className="text-gray-600 dark:text-gray-300">Ask your first question to get started</p>
-                </Card>
-              ) : (
-                userQuestions.map(question => (
-                  <Card key={question.id} className="hover:shadow-md transition-shadow">
-                    <Link href={`/questions/${question.id}`}>
-                      <h3 className="text-lg font-semibold text-gray-900 hover:text-blue-600 transition-colors mb-2">
-                        {question.title}
-                      </h3>
-                    </Link>
-                    <div className="flex items-center gap-4 text-sm text-gray-500">
-                      <span>{question.answers_count} answers</span>
-                      <span>•</span>
-                      <span>{question.views_count} views</span>
-                      <span>•</span>
-                      <Badge className={
-                        question.status === 'open' ? 'bg-green-100 text-green-800' :
-                        question.status === 'closed' ? 'bg-gray-100 text-gray-800' :
-                        'bg-yellow-100 text-yellow-800'
-                      }>
-                        {question.status}
-                      </Badge>
-                    </div>
-                  </Card>
-                ))
-              )}
-            </div>
-          )}
-          
-          {/* Answers Tab */}
-          {activeTab === 'answers' && (
-            <div className="space-y-4">
-              {userAnswers.length === 0 ? (
-                <Card className="p-12 text-center border-2 shadow-xl">
-                  <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-gradient-to-br from-purple-100 to-pink-100 dark:from-purple-900/20 dark:to-pink-900/20 mb-6">
-                    <svg className="w-10 h-10 text-purple-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z" />
-                    </svg>
-                  </div>
-                  <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2">No answers yet</h3>
-                  <p className="text-gray-600 dark:text-gray-300">Help others by answering their questions</p>
-                </Card>
-              ) : (
-                userAnswers.map(answer => (
-                  <Card key={answer.id} className="hover:shadow-md transition-shadow">
-                    <div className="flex items-start gap-4">
-                      <div className="flex flex-col items-center gap-1">
-                        <div className="text-lg font-bold text-gray-900">{answer.votes_count}</div>
-                        <div className="text-xs text-gray-500">votes</div>
-                        {answer.is_accepted && (
-                          <svg className="w-5 h-5 text-green-600 mt-1" fill="currentColor" viewBox="0 0 20 20">
-                            <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-                          </svg>
-                        )}
-                      </div>
-                      <div className="flex-1">
-                        <div className="prose max-w-none text-gray-700 mb-3">
-                          <div dangerouslySetInnerHTML={{ __html: answer.content.substring(0, 200) + '...' }} />
-                        </div>
-                        <Link href={`/questions/${answer.question_id}`}>
-                          <Button variant="ghost" size="sm">
-                            View Question →
-                          </Button>
-                        </Link>
-                      </div>
-                    </div>
-                  </Card>
-                ))
-              )}
-            </div>
-          )}
-          
           {/* About Tab */}
           {activeTab === 'about' && (
-            <Card>
-              <h2 className="text-xl font-bold text-gray-900 mb-4">About</h2>
-              <div className="space-y-4">
+            <Card className="border-2 shadow-xl">
+              <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">About</h2>
+              <div className="space-y-6">
                 <div>
-                  <h3 className="text-sm font-semibold text-gray-700 mb-2">Activity Stats</h3>
-                  <div className="grid grid-cols-2 gap-4">
-                    <div className="bg-gray-50 p-4 rounded-lg">
-                      <div className="text-2xl font-bold text-gray-900">{publishedPosts}</div>
-                      <div className="text-sm text-gray-600">Published Posts</div>
+                  <h3 className="text-lg font-semibold text-gray-700 dark:text-gray-300 mb-4">Activity Stats</h3>
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div className="bg-gradient-to-br from-blue-50 to-cyan-50 dark:from-blue-900/20 dark:to-cyan-900/20 p-6 rounded-xl border-2 border-blue-200 dark:border-blue-800">
+                      <div className="text-3xl font-bold text-gray-900 dark:text-white mb-1">{publishedPosts}</div>
+                      <div className="text-sm text-gray-600 dark:text-gray-400">Published Posts</div>
                     </div>
-                    <div className="bg-gray-50 p-4 rounded-lg">
-                      <div className="text-2xl font-bold text-gray-900">{totalLikes}</div>
-                      <div className="text-sm text-gray-600">Total Likes</div>
+                    <div className="bg-gradient-to-br from-purple-50 to-pink-50 dark:from-purple-900/20 dark:to-pink-900/20 p-6 rounded-xl border-2 border-purple-200 dark:border-purple-800">
+                      <div className="text-3xl font-bold text-gray-900 dark:text-white mb-1">{totalLikes.toLocaleString()}</div>
+                      <div className="text-sm text-gray-600 dark:text-gray-400">Total Likes</div>
+                    </div>
+                    <div className="bg-gradient-to-br from-orange-50 to-red-50 dark:from-orange-900/20 dark:to-red-900/20 p-6 rounded-xl border-2 border-orange-200 dark:border-orange-800">
+                      <div className="text-3xl font-bold text-gray-900 dark:text-white mb-1">{totalViews.toLocaleString()}</div>
+                      <div className="text-sm text-gray-600 dark:text-gray-400">Total Views</div>
                     </div>
                   </div>
                 </div>
                 
-                <div>
-                  <h3 className="text-sm font-semibold text-gray-700 mb-2">Member Since</h3>
-                  <p className="text-gray-700">{formatDate(user.created_at)}</p>
+                <div className="pt-6 border-t border-gray-200 dark:border-gray-700">
+                  <h3 className="text-lg font-semibold text-gray-700 dark:text-gray-300 mb-3">Member Since</h3>
+                  <p className="text-gray-900 dark:text-white text-xl font-semibold">{formatDate(user.created_at)}</p>
                 </div>
               </div>
             </Card>
           )}
         </div>
+        </div>
       </div>
-    </div>
+      <Footer />
+    </>
   );
 }

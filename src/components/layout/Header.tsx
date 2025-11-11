@@ -1,9 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { Menu, X, Search, User, Bell, LogOut, Settings, BookOpen } from "lucide-react";
+import { Menu, X, User, Bell, LogOut, Settings, BookOpen } from "lucide-react";
 import Logo from "./Logo";
 import { ThemeToggle } from "../ui/ThemeToggle";
 import { useAppSelector } from "@/redux/hooks";
@@ -21,11 +21,16 @@ const navigationLinks = [
 export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [userMenuOpen, setUserMenuOpen] = useState(false);
+  const [mounted, setMounted] = useState(false);
   const pathname = usePathname();
   const router = useRouter();
   const isAuthenticated = useAppSelector(selectIsAuthenticated);
   const currentUser = useAppSelector(selectUser);
   const [logout, { isLoading: isLoggingOut }] = useLogoutMutation();
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   const handleLogout = async () => {
     try {
@@ -75,7 +80,7 @@ export default function Header() {
             <ThemeToggle />
 
             {/* Authenticated User Menu */}
-            {isAuthenticated ? (
+            {mounted && isAuthenticated ? (
               <>
                 {/* Notifications Bell */}
                 <Link
@@ -112,7 +117,7 @@ export default function Header() {
                       <div className="absolute right-0 mt-2 w-56 bg-white dark:bg-gray-800 rounded-xl shadow-xl border border-gray-200 dark:border-gray-700 py-2 z-20">
                         <div className="px-4 py-3 border-b border-gray-200 dark:border-gray-700">
                           <p className="text-sm font-semibold text-gray-900 dark:text-white">
-                            {currentUser?.name || currentUser?.username}
+                            { currentUser?.username}
                           </p>
                           <p className="text-xs text-gray-500 dark:text-gray-400 truncate">
                             {currentUser?.email}
@@ -156,7 +161,7 @@ export default function Header() {
                   )}
                 </div>
               </>
-            ) : (
+            ) : mounted ? (
               // Guest User Buttons
               <div className="hidden md:flex items-center gap-3">
                 <Link
@@ -167,12 +172,12 @@ export default function Header() {
                 </Link>
                 <Link
                   href="/auth/register"
-                  className="px-6 py-2.5 text-sm font-bold bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition shadow-md hover:shadow-lg"
+                  className="px-6 py-2 text-sm font-bold bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition shadow-md hover:shadow-lg"
                 >
                   Get Started
                 </Link>
               </div>
-            )}
+            ) : null}
 
             {/* Mobile Menu Button */}
             <button
@@ -208,12 +213,12 @@ export default function Header() {
                 </Link>
               ))}
               
-              {isAuthenticated ? (
+              {mounted && isAuthenticated ? (
                 <>
                   <hr className="my-2 border-gray-200 dark:border-gray-700" />
                   <div className="px-4 py-3 bg-gray-50 dark:bg-gray-800/50 rounded-lg">
                     <p className="text-sm font-semibold text-gray-900 dark:text-white">
-                      {currentUser?.name || currentUser?.username}
+                      { currentUser?.username}
                     </p>
                     <p className="text-xs text-gray-500 dark:text-gray-400 truncate">
                       {currentUser?.email}
@@ -261,7 +266,7 @@ export default function Header() {
                     {isLoggingOut ? 'Logging out...' : 'Logout'}
                   </button>
                 </>
-              ) : (
+              ) : mounted ? (
                 <>
                   <hr className="my-2 border-gray-200 dark:border-gray-700" />
                   <Link
@@ -279,7 +284,7 @@ export default function Header() {
                     Sign Up
                   </Link>
                 </>
-              )}
+              ) : null}
             </div>
           </div>
         )}

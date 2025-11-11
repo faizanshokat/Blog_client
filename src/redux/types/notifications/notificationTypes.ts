@@ -1,3 +1,5 @@
+import { User } from "../users/userTypes";
+
 // Enums
 export enum NotificationType {
   COMMENT = "comment",
@@ -30,15 +32,6 @@ export interface Notification {
   isRead: boolean;
   createdAt: Date | string;
   user?: User;
-}
-
-// Related Entities
-export interface User {
-  id: string;
-  name: string;
-  email: string;
-  avatar?: string;
-  // Add other user fields
 }
 
 // DTOs

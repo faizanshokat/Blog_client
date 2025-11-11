@@ -1,3 +1,5 @@
+import { Question } from "../questions/questionTypes";
+
 // Main Entity
 export interface Answer {
   id: string;
@@ -10,22 +12,6 @@ export interface Answer {
   updated_at: Date | string;
   question?: Question;
   user?: User;
-}
-
-// Related Entities
-export interface Question {
-  id: string;
-  user_id: string;
-  title: string;
-  slug: string;
-  content: string;
-  category_id: string;
-  status: string;
-  views_count: number;
-  answers_count: number;
-  created_at: Date | string;
-  updated_at: Date | string;
-  // Add other question fields
 }
 
 export interface User {

@@ -2,7 +2,7 @@
 
 import React, { useState, useRef, useEffect } from 'react';
 import { useGetAllTagsQuery } from '@/redux/api/tags/tagsApi';
-import { Badge } from '@/components/ui/Badge';
+
 
 interface TagsInputProps {
   value: string[]; // Array of tag IDs
@@ -15,7 +15,6 @@ interface TagsInputProps {
 export function TagsInput({
   value,
   onChange,
-  label,
   error,
   placeholder = 'Search and select tags...',
 }: TagsInputProps) {

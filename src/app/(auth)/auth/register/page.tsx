@@ -3,7 +3,7 @@ import AuthLayout from "@/components/auth/AuthLayout";
 import RequireAnon from "@/components/auth/RequireAnon";
 import TextField from "@/components/ui/TextField";
 import PasswordField from "@/components/ui/PasswordField";
-import SubmitButton from "@/components/ui/SubmitButton";
+import { Button } from "@/components/ui/Button";
 import { FormError, FormSuccess } from "@/components/ui/FormMessage";
 import { useFormState } from "@/components/ui/Form";
 import { useRegisterMutation } from "@/redux/api/auth/auth.api";
@@ -81,9 +81,9 @@ export default function RegisterPage() {
           />
           <FormError message={form.error} />
           <FormSuccess message={form.success} />
-          <SubmitButton type="submit" loading={form.loading}>
+          <Button type="submit" loading={form.loading}>
             Create Account
-          </SubmitButton>
+          </Button>
         </form>
       </AuthLayout>
     </RequireAnon>

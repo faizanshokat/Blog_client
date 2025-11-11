@@ -1,3 +1,6 @@
+import { Category } from "../categories/categoryTypes";
+import { User } from "../users/userTypes";
+
 // Enums
 export enum QuestionStatus {
   OPEN = 'open',
@@ -20,40 +23,6 @@ export interface Question {
   updated_at: Date | string;
   user?: User;
   category?: Category;
-}
-
-// Related Entities
-export interface User {
-  id: string;
-  name: string;
-  email: string;
-  avatar?: string;
-  // Add other user fields
-}
-
-export interface Category {
-  id: string;
-  name: string;
-  slug: string;
-  parent_id?: string | null;
-  posts_count: number;
-  followers_count: number;
-  is_active: boolean;
-  created_at: Date | string;
-  updated_at: Date | string;
-  // Add other category fields
-}
-
-export interface Answer {
-  id: string;
-  question_id: string;
-  user_id: string;
-  content: string;
-  is_accepted: boolean;
-  votes_count: number;
-  created_at: Date | string;
-  updated_at: Date | string;
-  // Add other answer fields
 }
 
 // DTOs

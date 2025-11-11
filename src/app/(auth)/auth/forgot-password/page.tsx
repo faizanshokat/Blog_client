@@ -2,7 +2,7 @@
 import AuthLayout from "@/components/auth/AuthLayout";
 import RequireAnon from "@/components/auth/RequireAnon";
 import TextField from "@/components/ui/TextField";
-import SubmitButton from "@/components/ui/SubmitButton";
+import { Button } from "@/components/ui/Button";
 import { FormError, FormSuccess } from "@/components/ui/FormMessage";
 import { useFormState } from "@/components/ui/Form";
 import { useForgotPasswordMutation } from "@/redux/api/auth/auth.api";
@@ -54,9 +54,9 @@ export default function ForgotPasswordPage() {
           />
           <FormError message={form.error} />
           <FormSuccess message={form.success} />
-          <SubmitButton type="submit" loading={form.loading}>
+          <Button type="submit" loading={form.loading}>
             Send Reset Link
-          </SubmitButton>
+          </Button>
         </form>
       </AuthLayout>
     </RequireAnon>

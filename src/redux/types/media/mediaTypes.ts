@@ -1,3 +1,5 @@
+import { User } from "../users/userTypes";
+
 // Enums
 export enum MediaType {
   IMAGE = 'image',
@@ -47,15 +49,6 @@ export interface Media {
   created_at: Date | string;
   updated_at: Date | string;
   user?: User;
-}
-
-// Related Entities
-export interface User {
-  id: string;
-  name: string;
-  email: string;
-  avatar?: string;
-  // Add other user fields
 }
 
 // DTOs

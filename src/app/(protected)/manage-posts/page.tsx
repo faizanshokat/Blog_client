@@ -1,84 +1,93 @@
-'use client';
+"use client";
 
-import React, { useState } from 'react';
-import { useRouter } from 'next/navigation';
-import Link from 'next/link';
-import { useGetAllPostsQuery, useDeletePostMutation } from '@/redux/api/posts/postsApi';
-import { PostList } from '@/components/posts/PostList';
-import { PostFilters } from '@/components/posts/PostFilters';
-import { ConfirmDialog } from '@/components/posts/ConfirmDialog';
-import { Button } from '@/components/ui/Button';
-import { PostStatus } from '@/redux/types/posts/postTypes';
-import toast from 'react-hot-toast';
+import React, { useState } from "react";
+import { useRouter } from "next/navigation";
+import Link from "next/link";
+import {
+  useGetAllPostsQuery,
+  useDeletePostMutation,
+} from "@/redux/api/posts/postsApi";
+import { PostList } from "@/components/posts/PostList";
+import { PostFilters } from "@/components/posts/PostFilters";
+import { ConfirmDialog } from "@/components/posts/ConfirmDialog";
+import { Button } from "@/components/ui/Button";
+import { PostStatus } from "@/redux/types/posts/postTypes";
+import toast from "react-hot-toast";
 
 export default function PostsPage() {
   const router = useRouter();
-  
+
   // Filters state
-  const [categoryId, setCategoryId] = useState('');
-  const [status, setStatus] = useState<PostStatus | 'all'>('all');
-  const [sortBy, setSortBy] = useState<'recent' | 'popular' | 'title'>('recent');
-  
+  const [categoryId, setCategoryId] = useState("");
+  const [status, setStatus] = useState<PostStatus | "all">("all");
+  const [sortBy, setSortBy] = useState<"recent" | "popular" | "title">(
+    "recent"
+  );
+
   // Delete confirmation
   const [deletePostId, setDeletePostId] = useState<string | null>(null);
-  
+
   // Fetch posts
   const { data: allPosts = [], isLoading } = useGetAllPostsQuery(
     categoryId ? { categoryId } : undefined
   );
   const [deletePost, { isLoading: isDeleting }] = useDeletePostMutation();
-  
+
   // Filter posts
   const filteredPosts = allPosts
     .filter((post) => {
-      if (status !== 'all' && post.status !== status) return false;
+      if (status !== "all" && post.status !== status) return false;
       return true;
     })
     .sort((a, b) => {
       switch (sortBy) {
-        case 'recent':
-          return new Date(b.created_at).getTime() - new Date(a.created_at).getTime();
-        case 'popular':
+        case "recent":
+          return (
+            new Date(b.created_at).getTime() - new Date(a.created_at).getTime()
+          );
+        case "popular":
           return b.views_count - a.views_count;
-        case 'title':
+        case "title":
           return a.title.localeCompare(b.title);
         default:
           return 0;
       }
     });
-  
+
   const handleEdit = (postId: string) => {
     router.push(`/posts/${postId}/edit`);
   };
-  
+
   const handleDeleteClick = (postId: string) => {
     setDeletePostId(postId);
   };
-  
+
   const handleDeleteConfirm = async () => {
     if (!deletePostId) return;
-    
+
     try {
       await deletePost(deletePostId).unwrap();
-      toast.success('Post deleted successfully');
+      toast.success("Post deleted successfully");
       setDeletePostId(null);
-    } catch (error) {
-      toast.error('Failed to delete post');
+    } catch {
+      toast.error("Failed to delete post");
     }
   };
-  
+
   const handleClearFilters = () => {
-    setCategoryId('');
-    setStatus('all');
-    setSortBy('recent');
+    setCategoryId("");
+    setStatus("all");
+    setSortBy("recent");
   };
-  
+
   return (
     <div className="container mx-auto px-4 py-8 max-w-7xl">
       {/* Header */}
       <div className="flex items-center justify-between mb-8">
         <div>
-          <h1 className="text-4xl font-bold text-gray-900 dark:text-white">Manage Posts</h1>
+          <h1 className="text-4xl font-bold text-gray-900 dark:text-white">
+            Manage Posts
+          </h1>
           <p className="mt-2 text-base text-gray-700 dark:text-gray-300">
             Manage and view all your blog posts
           </p>
@@ -102,7 +111,7 @@ export default function PostsPage() {
           </Button>
         </Link>
       </div>
-      
+
       {/* Filters */}
       <div className="mb-6">
         <PostFilters
@@ -115,14 +124,15 @@ export default function PostsPage() {
           onClear={handleClearFilters}
         />
       </div>
-      
+
       {/* Results count */}
       {!isLoading && (
         <div className="mb-4 text-sm text-gray-600 dark:text-gray-400">
-          Showing {filteredPosts.length} {filteredPosts.length === 1 ? 'post' : 'posts'}
+          Showing {filteredPosts.length}{" "}
+          {filteredPosts.length === 1 ? "post" : "posts"}
         </div>
       )}
-      
+
       {/* Posts List */}
       <PostList
         posts={filteredPosts}
@@ -131,7 +141,7 @@ export default function PostsPage() {
         onEdit={handleEdit}
         onDelete={handleDeleteClick}
       />
-      
+
       {/* Delete Confirmation Dialog */}
       <ConfirmDialog
         isOpen={!!deletePostId}

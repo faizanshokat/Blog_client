@@ -17,7 +17,12 @@ interface PostCardProps {
 
 // ...imports unchanged
 
-export function PostCard({ post, showActions = false, onEdit, onDelete }: PostCardProps) {
+export function PostCard({
+  post,
+  showActions = false,
+  onEdit,
+  onDelete,
+}: PostCardProps) {
   const readingTime = calculateReadingTime(post.content);
 
   const [imgSrc, setImgSrc] = React.useState<string>("");
@@ -26,10 +31,12 @@ export function PostCard({ post, showActions = false, onEdit, onDelete }: PostCa
   const getImageUrl = (imageUrl?: string, useFallback = false) => {
     if (!imageUrl || imageUrl === "") return "";
     if (imageUrl.includes("example.com")) return "";
-    if (imageUrl.startsWith("http://") || imageUrl.startsWith("https://")) return imageUrl;
-    if (imageUrl.startsWith("/")) return `${process.env.NEXT_PUBLIC_API_URL || "http://localhost:3003"}${imageUrl}`;
+    if (imageUrl.startsWith("http://") || imageUrl.startsWith("https://"))
+      return imageUrl;
+    if (imageUrl.startsWith("/"))
+      return `${process.env.NEXT_PUBLIC_API_URL}${imageUrl}`;
     const folder = useFallback ? "media" : "post-images";
-    return `${process.env.NEXT_PUBLIC_API_URL || "http://localhost:3003"}/uploads/${folder}/${imageUrl}`;
+    return `${process.env.NEXT_PUBLIC_API_URL}/uploads/${folder}/${imageUrl}`;
   };
 
   React.useEffect(() => {
@@ -38,7 +45,11 @@ export function PostCard({ post, showActions = false, onEdit, onDelete }: PostCa
   }, [post.featured_image]);
 
   const handleImageError = () => {
-    if (!hasError && post.featured_image && !post.featured_image.startsWith("http")) {
+    if (
+      !hasError &&
+      post.featured_image &&
+      !post.featured_image.startsWith("http")
+    ) {
       setHasError(true);
       setImgSrc(getImageUrl(post.featured_image, true));
     } else {
@@ -47,14 +58,13 @@ export function PostCard({ post, showActions = false, onEdit, onDelete }: PostCa
   };
 
   // author display (no Anonymous)
-  const displayName =
-    post.user?.name?.trim() || post.user?.email?.trim() || "";
+  const displayName = post.user?.username?.trim() || post.user?.email?.trim() || "";
 
   return (
     <Card hover className="h-full flex flex-col">
       <div className="flex-1 flex flex-col p-5">
         <Link href={`/posts/${post.id}`}>
-          <h2 className="text-2xl md:text-3xl font-bold text-gray-900 dark:text-gray-100 mb-3 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+          <h2 className="text-2xl md:text-3xl font-bold text-gray-900 dark:text-gray-900 mb-3">
             {post.title}
           </h2>
         </Link>
@@ -82,8 +92,10 @@ export function PostCard({ post, showActions = false, onEdit, onDelete }: PostCa
         )}
 
         <div
-          className="text-base leading-relaxed text-gray-700 dark:text-gray-300 mb-6"
-          dangerouslySetInnerHTML={{ __html: post.content.substring(0, 250) + "..." }}
+          className="text-sm leading-relaxed text-gray-800 dark:text-gray-600 mb-4 line-clamp-3"
+          dangerouslySetInnerHTML={{
+            __html: post.content.substring(0, 200) + "...",
+          }}
         />
 
         <div className="flex items-center justify-between pt-4 border-t border-gray-200 dark:border-gray-700">
@@ -94,21 +106,27 @@ export function PostCard({ post, showActions = false, onEdit, onDelete }: PostCa
                   {(displayName[0] || "U").toUpperCase()}
                 </div>
                 <div className="flex flex-col">
-                  <span className="text-sm font-medium text-gray-900 dark:text-gray-100">{displayName}</span>
-                  <span className="text-xs text-gray-500 dark:text-gray-400">{formatRelativeDate(post.created_at)}</span>
+                  <span className="text-sm font-medium text-gray-900 dark:text-gray-100">
+                    {displayName}
+                  </span>
+                  <span className="text-xs text-gray-500 dark:text-gray-400">
+                    {formatRelativeDate(post.created_at)}
+                  </span>
                 </div>
               </>
             )}
           </div>
 
           <div className="flex items-center gap-3">
-            <span className="text-xs text-gray-500 dark:text-gray-400">{readingTime.text}</span>
+            <span className="text-xs text-gray-500 dark:text-gray-400">
+              {readingTime.text}
+            </span>
             <PostInteractions
               postId={post.id}
               views={post.views_count}
               initialLikes={post.likes_count}
               comments={post.comments_count}
-              size="sm"
+              size="sm" 
               showCommentButton
             />
           </div>

@@ -16,13 +16,6 @@ export const authApi = baseApi.injectEndpoints({
   endpoints: (b) => ({
     register: b.mutation<ApiEnvelope<User>, RegisterDto>({
       query: (body) => ({ url: "/auth/register", method: "POST", body }),
-      async onQueryStarted(_, { queryFulfilled }) {
-        try {
-          await queryFulfilled;
-          // Backend returns only user data, no tokens
-          // User must sign in after registration
-        } catch {}
-      },
     }),
 
     login: b.mutation<ApiEnvelope<LoginData>, LoginDto>({
@@ -41,9 +34,7 @@ export const authApi = baseApi.injectEndpoints({
               })
             );
           }
-        } catch (error) {
-          console.error("[AuthAPI] Login error:", error);
-        }
+        } catch {}
       },
       invalidatesTags: ["Auth", "User"],
     }),
@@ -64,12 +55,8 @@ export const authApi = baseApi.injectEndpoints({
 
     logout: b.mutation<ApiEnvelope<{ ok: true }>, void>({
       query: () => ({ url: "/auth/logout", method: "POST", body: {} }),
-      async onQueryStarted(_, { queryFulfilled, dispatch }) {
-        try {
-          await queryFulfilled;
-        } finally {
-          dispatch(logout());
-        }
+      async onQueryStarted(_, { dispatch }) {
+        dispatch(logout());
       },
       invalidatesTags: ["Auth", "User"],
     }),

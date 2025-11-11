@@ -2,7 +2,7 @@
 import AuthLayout from "@/components/auth/AuthLayout";
 import TextField from "@/components/ui/TextField";
 import PasswordField from "@/components/ui/PasswordField";
-import SubmitButton from "@/components/ui/SubmitButton";
+import { Button } from "@/components/ui/Button";
 import { FormError, FormSuccess } from "@/components/ui/FormMessage";
 import { useFormState } from "@/components/ui/Form";
 import { useLoginMutation } from "@/redux/api/auth/auth.api";
@@ -48,13 +48,25 @@ export function LoginContent() {
   };
 
   return (
-    <AuthLayout 
-      title="Welcome back" 
-      subtitle={<>Don&apos;t have an account? <a href="/auth/register" className="text-blue-600 hover:text-blue-700 transition-colors">Create one here</a></>}
+    <AuthLayout
+      title="Welcome back"
+      subtitle={
+        <>
+          Don&apos;t have an account?{" "}
+          <a
+            href="/auth/register"
+            className="text-blue-600 hover:text-blue-700 transition-colors"
+          >
+            Create one here
+          </a>
+        </>
+      }
     >
       <div className="mb-6">
         <h2 className="text-2xl font-bold text-gray-900 mb-1">Sign In</h2>
-        <p className="text-gray-500 text-sm">Enter your credentials to access your account</p>
+        <p className="text-gray-500 text-sm">
+          Enter your credentials to access your account
+        </p>
       </div>
       <form onSubmit={handleSubmit} className="space-y-4">
         <TextField
@@ -76,9 +88,9 @@ export function LoginContent() {
         />
         <FormError message={form.error} />
         <FormSuccess message={form.success} />
-        <SubmitButton type="submit" loading={form.loading}>
+        <Button type="submit" loading={form.loading}>
           Sign In
-        </SubmitButton>
+        </Button>
         <div className="text-center pt-2">
           <a
             className="text-blue-600 hover:text-blue-700 text-sm transition-colors"

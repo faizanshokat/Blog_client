@@ -134,7 +134,7 @@ export function PostForm({ mode, initialData, onSuccess, onCancel }: PostFormPro
           const result = await createPost(formData).unwrap();
           toast.success('Post created successfully!');
           onSuccess?.(result);
-          router.push('/posts');
+          router.push('/dashboard');
         } else {
           // No file, send JSON
           const postData: CreatePostDto = {
@@ -153,7 +153,7 @@ export function PostForm({ mode, initialData, onSuccess, onCancel }: PostFormPro
           const result = await createPost(postData).unwrap();
           toast.success('Post created successfully!');
           onSuccess?.(result);
-          router.push('/posts');
+          router.push('/dashboard');
         }
       } else if (initialData) {
         // If there's a file to upload, use FormData

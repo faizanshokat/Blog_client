@@ -142,6 +142,7 @@ export const usersApi = baseApi.injectEndpoints({
       transformResponse: (res: ApiEnvelope<Post[]>) => res.data ?? [],
       providesTags: (_res, _err, userId) => [
         { type: "UserPosts" as const, id: userId },
+        { type: "UserPosts" as const, id: "LIST" },
       ],
     }),
 
@@ -191,7 +192,7 @@ export const usersApi = baseApi.injectEndpoints({
       ],
     }),
   }),
-  overrideExisting: false,
+  overrideExisting: true,
 });
 
 export const {

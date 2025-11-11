@@ -2,11 +2,11 @@ import { baseApi } from "../baseApi";
 import type { ApiEnvelope } from "../../types/auth/auth";
 import type {
   Category,
-  Post,
   Follower,
   CreateCategoryDto,
   UpdateCategoryDto,
 } from "../../types/categories/categoryTypes";
+import { Post } from "@/redux/types/posts/postTypes";
 
 export const categoriesApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({

@@ -1,8 +1,24 @@
+import { Category } from "../categories/categoryTypes";
+import { Reaction } from "../reactions/reactionTypes";
+import { User } from "../users/userTypes";
+
 // Enums
 export enum PostStatus {
   DRAFT = 'draft',
   PUBLISHED = 'published',
   ARCHIVED = 'archived',
+}
+
+// Comment Entity
+export interface Comment {
+  id: string;
+  post_id: string;
+  user_id: string;
+  content: string;
+  created_at: Date | string;
+  updated_at: Date | string;
+  user?: User;
+  replies_count?: number;
 }
 
 // Main Entities
@@ -29,42 +45,6 @@ export interface Post {
   reactions?: Reaction[];
 }
 
-// Related Entities (minimal definitions - expand based on your actual entities)
-export interface User {
-  id: string;
-  name: string;
-  email: string;
-  // Add other user fields
-}
-
-export interface Category {
-  id: string;
-  name: string;
-  slug: string;
-  // Add other category fields
-}
-
-export interface Comment {
-  id: string;
-  post_id: string;
-  user_id: string;
-  content: string;
-  created_at: Date | string;
-  updated_at: Date | string;
-  user?: User;
-  replies?: CommentReply[];
-  replies_count?: number;
-}
-
-export interface CommentReply {
-  id: string;
-  comment_id: string;
-  user_id: string;
-  content: string;
-  created_at: Date | string;
-  updated_at: Date | string;
-  user?: User;
-}
 
 export interface PostMedia {
   id: string;
@@ -81,15 +61,6 @@ export interface PostTag {
   tag_id: string;
   created_at: Date | string;
   // Add other tag fields
-}
-
-export interface Reaction {
-  id: string;
-  post_id: string;
-  user_id: string;
-  reaction_type: string;
-  created_at: Date | string;
-  // Add other reaction fields
 }
 
 // DTOs

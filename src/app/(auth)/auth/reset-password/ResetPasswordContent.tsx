@@ -2,7 +2,7 @@
 import { useSearchParams, useRouter } from "next/navigation";
 import AuthLayout from "@/components/auth/AuthLayout";
 import PasswordField from "@/components/ui/PasswordField";
-import SubmitButton from "@/components/ui/SubmitButton";
+import { Button } from "@/components/ui/Button";
 import { FormError, FormSuccess } from "@/components/ui/FormMessage";
 import { useFormState } from "@/components/ui/Form";
 import { useResetPasswordMutation } from "@/redux/api/auth/auth.api";
@@ -69,9 +69,9 @@ export function ResetPasswordContent() {
         />
         <FormError message={form.error} />
         <FormSuccess message={form.success} />
-        <SubmitButton type="submit" loading={form.loading}>
+        <Button type="submit" loading={form.loading}>
           Update Password
-        </SubmitButton>
+        </Button>
       </form>
     </AuthLayout>
   );

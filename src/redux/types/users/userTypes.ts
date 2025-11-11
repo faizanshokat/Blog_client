@@ -1,5 +1,18 @@
 // Types for User Module
 
+import { Bookmark } from "./userTypes";
+import { Following } from "./userTypes";
+import { Follower } from "./userTypes";
+import { Draft } from "./userTypes";
+import { Post } from "./userTypes";
+
+export type { FollowingGroup as Following } from "../authorFollowers/authorFollowerTypes";
+export type { Bookmark } from "../bookmarks/bookmarkTypes";
+export type { Follower } from "../categories/categoryTypes";
+export type { Draft } from "../drafts/draftTypes";
+export type { Notification } from "../notifications/notificationTypes";
+export type { Post } from "../posts/postTypes";
+
 export enum UserStatus {
   ACTIVE = "active",
   INACTIVE = "inactive",
@@ -45,89 +58,7 @@ export interface UserProfile {
   user?: User;
 }
 
-export interface Comment {
-  id: string;
-  content: string;
-  user_id: string;
-  post_id: string;
-  created_at: string;
-  updated_at: string;
-  user?: User;
-}
 
-export interface Post {
-  id: string;
-  title: string;
-  content: string;
-  user_id: string;
-  category_id?: string;
-  status: string;
-  created_at: string;
-  updated_at: string;
-  category?: Category;
-  comments?: Comment[];
-  reactions?: [];
-}
-
-export interface Draft {
-  id: string;
-  title: string;
-  content: string;
-  user_id: string;
-  created_at: string;
-  updated_at: string;
-}
-
-export interface Bookmark {
-  id: string;
-  user_id: string;
-  post_id: string;
-  created_at: string;
-  post?: Post;
-}
-
-export interface Follower {
-  id: string;
-  author_id: string;
-  follower_id: string;
-  created_at: string;
-  follower?: User;
-}
-
-export interface Category {
-  id: string;
-  name: string;
-  description?: string;
-}
-
-export interface CategoryFollow {
-  id: string;
-  type: "category";
-  followed: Category;
-  createdAt: string;
-}
-
-export interface AuthorFollow {
-  id: string;
-  type: "author";
-  followed: User;
-  createdAt: string;
-}
-
-export interface Following {
-  categories: CategoryFollow[];
-  authors: AuthorFollow[];
-}
-
-export interface Notification {
-  id: string;
-  userId: string;
-  type: string;
-  message: string;
-  isRead: boolean;
-  createdAt: string;
-  data?: string;
-}
 
 // Request DTOs
 export interface CreateUserDto {
